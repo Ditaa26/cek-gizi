@@ -1,0 +1,112 @@
+teks,intent
+gue abis makan nasi sama ayam,cek_menu
+udah makan siang pake lele goreng,cek_menu
+tadi aku jajan siomay 5 biji,cek_menu
+barusan minum teh manis segelas,cek_menu
+pagi ini makan roti isi telur,cek_menu
+abis nyemil biskuit 3 keping,cek_menu
+tadi sore aku makan semangka dua potong,cek_menu
+makan malam tadi cuma mie goreng,cek_menu
+aku udah habisin bekal nasi kuning,cek_menu
+di rumah makan sayur asem sama ikan asin,cek_menu
+hitungin kalori seblak semangkok,cek_menu
+itungin dong gizi 2 potong tahu,cek_menu
+"cek gizi sarapanku, lontong sayur",cek_menu
+berapa protein di 2 butir telur,cek_menu
+kalori nasi padang berapa ya,cek_menu
+aku makan ketoprak tadi,cek_menu
+minum susu coklat sekotak,cek_menu
+jajan gorengan 3 biji,cek_menu
+tadi di sekolah beli batagor,cek_menu
+sarapan aku nasi sama tempe orek,cek_menu
+giziku udah cukup belum hari ini,cek_menu
+aku kurang apa gizinya hari ini,cek_menu
+total yang udah aku makan berapa,cek_menu
+kalori hari ini udah lewat belum,cek_menu
+asupanku hari ini gimana,cek_menu
+rekap makanan aku dong,cek_menu
+lauk makan siang tadi rendang,cek_menu
+habis makan bubur kacang ijo,cek_menu
+semalam aku makan martabak 2 potong,cek_menu
+ngopi sama makan pisang goreng,cek_menu
+kasih saran makanan buat besok dong,minta_rencana_menu
+bingung mau masak apa hari ini,minta_rencana_menu
+susun menu buat aku,minta_rencana_menu
+ada rekomendasi sarapan gak,minta_rencana_menu
+ide makan siang sehat apa ya,minta_rencana_menu
+bikinin jadwal makan seharian,minta_rencana_menu
+atur menu makanku besok,minta_rencana_menu
+mau menu yang bergizi dong,minta_rencana_menu
+menu sehari buat pelajar,minta_rencana_menu
+besok enaknya makan apa,minta_rencana_menu
+nanti malam masak apa ya,minta_rencana_menu
+saranin lauk sama sayur buat besok,minta_rencana_menu
+kasih daftar menu pagi sampai malam,minta_rencana_menu
+tolong rancang menu yang seimbang,minta_rencana_menu
+contoh menu sehat sehari apa aja,minta_rencana_menu
+buatin menu dong,minta_rencana_menu
+menu baru ya,minta_rencana_menu
+menu lainnya dong,minta_rencana_menu
+pengen diatur makannya biar sehat,minta_rencana_menu
+"ibu mau masak, sarannya apa",minta_rencana_menu
+rekomendasiin bekal buat sekolah,minta_rencana_menu
+hari ini bagusnya makan apa,minta_rencana_menu
+minta ide masakan bergizi,minta_rencana_menu
+menu untuk besok apa,minta_rencana_menu
+kasih usulan makan harian,minta_rencana_menu
+tolong pilihkan makanan buat hari ini,minta_rencana_menu
+aku mau menu sehat,minta_rencana_menu
+rencanain makanku dong,minta_rencana_menu
+sarapan besok apa ya,minta_rencana_menu
+masakin apa ya buat anakku biar gizinya pas,minta_rencana_menu
+hai kak,bantuan
+halo bot,bantuan
+pagi min,bantuan
+malam,bantuan
+makasih bantuannya,bantuan
+oke makasih,bantuan
+sip deh,bantuan
+kamu itu apa,bantuan
+bisa bantu apa aja,bantuan
+gimana cara makenya,bantuan
+vitamin a manfaatnya apa,bantuan
+kenapa butuh protein,bantuan
+kalsium buat apa sih,bantuan
+makanan yang banyak serat apa aja,bantuan
+apa itu karbohidrat,bantuan
+lemak baik itu apa,bantuan
+kekurangan zat besi akibatnya apa,bantuan
+kebanyakan garam bahaya gak,bantuan
+kenapa harus minum air,bantuan
+gizi seimbang itu apa,bantuan
+apa itu TKPI,bantuan
+angka kecukupan gizi artinya apa,bantuan
+kenapa sarapan penting,bantuan
+buah apa yang banyak vitamin c,bantuan
+siapa presiden indonesia,bantuan
+cuaca besok gimana,bantuan
+kamu bisa bercanda gak,bantuan
+aku bosan,bantuan
+tes,bantuan
+bingung cara isi umur,bantuan
+minum air kelapa muda,cek_menu
+tadi aku minum air kelapa muda,cek_menu
+habis minum air kelapa,cek_menu
+minum susu segelas,cek_menu
+tadi minum teh manis dan makan roti,cek_menu
+aku minum jus jeruk,cek_menu
+minum 2 gelas susu coklat,cek_menu
+barusan minum kopi,cek_menu
+sekarang jam berapa,bantuan
+hari ini hari apa,bantuan
+besok tanggal berapa,bantuan
+aku lagi galau,bantuan
+aku capek banget,bantuan
+aku senang hari ini,bantuan
+lagi bete nih,bantuan
+kasih panduan dong,bantuan
+tolong kasih tutorial pemakaian,bantuan
+minta petunjuk cara menggunakan,bantuan
+tolong jelaskan cara menggunakannya,bantuan
+kasih contoh kalimat yang bisa dipakai,bantuan
+contoh chat yang bisa aku tanyakan apa saja,bantuan

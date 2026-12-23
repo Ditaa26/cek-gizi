@@ -1,0 +1,45 @@
+satuan,kata_kunci,g_min,g_tipikal,g_maks,catatan
+piring,nasi,100,150,250,estimasi - verifikasi dengan Daftar URT Kemenkes
+piring,mi,150,200,300,estimasi - verifikasi
+piring,*,150,200,300,estimasi - verifikasi
+mangkok,sayur,75,100,150,estimasi - verifikasi
+mangkok,sop,150,200,300,estimasi - verifikasi
+mangkok,*,150,200,300,estimasi - verifikasi
+gelas,susu,150,200,250,estimasi (1 g/ml) - verifikasi
+gelas,*,150,200,250,estimasi (1 g/ml) - verifikasi
+potong,ayam,40,50,80,estimasi - verifikasi
+potong,tempe,20,25,40,estimasi - verifikasi
+potong,tahu,30,40,60,estimasi - verifikasi
+potong,*,30,50,100,estimasi - verifikasi
+lembar,roti,25,30,40,dari kode lama (1 lembar roti tawar ~30 g) - verifikasi
+buah,pisang,60,100,150,berat kotor berkulit - BDD berlaku
+buah,apel,100,150,200,berat kotor - BDD berlaku
+buah,jeruk,80,120,180,berat kotor - BDD berlaku
+porsi,nasi,100,150,200,perkiraan 1 piring kecil - verifikasi dengan URT Kemenkes
+porsi,tempe,25,50,80,perkiraan 2 potong - verifikasi dengan URT Kemenkes
+porsi,tahu,40,80,120,perkiraan 2 potong - verifikasi dengan URT Kemenkes
+porsi,ayam,40,50,80,perkiraan 1 potong - verifikasi dengan URT Kemenkes
+porsi,ikan,40,50,80,perkiraan 1 potong - verifikasi dengan URT Kemenkes
+porsi,telur,45,55,65,perkiraan 1 butir - verifikasi dengan URT Kemenkes
+porsi,rendang,30,50,75,perkiraan 1 potong - verifikasi dengan URT Kemenkes
+porsi,sayur,75,100,150,perkiraan 1 mangkok kecil - verifikasi dengan URT Kemenkes
+porsi,bayam,50,100,150,perkiraan 1 mangkok kecil - verifikasi dengan URT Kemenkes
+porsi,pisang,60,100,150,perkiraan 1 buah - verifikasi dengan URT Kemenkes
+porsi,jeruk,80,100,150,perkiraan 1 buah - verifikasi dengan URT Kemenkes
+porsi,apel,100,150,200,perkiraan 1 buah - verifikasi dengan URT Kemenkes
+porsi,susu,150,200,250,perkiraan 1 gelas - verifikasi dengan URT Kemenkes
+porsi,roti,30,60,90,perkiraan 2 lembar - verifikasi dengan URT Kemenkes
+porsi,kerupuk,10,20,30,perkiraan beberapa keping - verifikasi dengan URT Kemenkes
+porsi,mie,150,200,300,perkiraan 1 porsi - verifikasi dengan URT Kemenkes
+porsi,ubi,80,120,180,perkiraan 1 buah sedang - verifikasi dengan URT Kemenkes
+porsi,kentang,80,120,180,perkiraan 1-2 buah - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.3,25,50,80,perkiraan porsi lauk nabati - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.4,50,100,150,perkiraan porsi sayur - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.5,75,100,150,perkiraan porsi buah - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.6,40,50,80,perkiraan porsi lauk - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.7,40,50,80,perkiraan porsi lauk - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.8,45,55,65,perkiraan porsi telur - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.10,5,10,15,perkiraan 1 sendok makan - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.11,10,15,20,perkiraan 1 sendok makan - verifikasi dengan URT Kemenkes
+porsi,kelompok:4.12,5,10,15,perkiraan bumbu - verifikasi dengan URT Kemenkes
+porsi,*,100,150,250,estimasi sangat kasar - minta berat sebenarnya

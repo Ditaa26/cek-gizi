@@ -1,0 +1,21 @@
+kode,nama,kolom,nilai,alasan
+CP070,Tempe bongkrek,abu_g,146.3,melebihi batas fisik
+CR031,Kacang tanah sangan tanpa selaput,tembaga_mg,520.4,melebihi batas fisik
+CP006,"Kacang kedelai, goreng",tembaga_mg,26.3,melebihi batas fisik
+CP086,Tepung kacang kedelai,tembaga_mg,4303.45,melebihi batas fisik
+DR153,"Tekokak, kering",tembaga_mg,1044.2,melebihi batas fisik
+DP019,"Terung panjang, kukus",tembaga_mg,67.1,melebihi batas fisik
+ER003,"Apel malang, segar",tembaga_mg,110.16,melebihi batas fisik
+ER004,"Apel, segar",tembaga_mg,124.2,melebihi batas fisik
+ER005,"Arbai, segar",tembaga_mg,63.52,melebihi batas fisik
+ER015,"Buah nona, segar",tembaga_mg,325.7,melebihi batas fisik
+ER024,"Duwet, segar",tembaga_mg,191.28,melebihi batas fisik
+ER035,"Jeruk bali, segar",tembaga_mg,171.25,melebihi batas fisik
+ER037,Jeruk garut-keprok,tembaga_mg,169.3,melebihi batas fisik
+ER039,"Jeruk manis, segar",tembaga_mg,160.0,melebihi batas fisik
+ER041,"Jeruk ragi, segar",tembaga_mg,155.0,melebihi batas fisik
+ER042,"Kawista, segar",tembaga_mg,308.43,melebihi batas fisik
+ER071,"Nangka masak pohon, segar",tembaga_mg,246.58,melebihi batas fisik
+ER087,"Pisang mas, segar",tembaga_mg,195.78,melebihi batas fisik
+GR068,"Ikan teri, segar",tembaga_mg,305.2,melebihi batas fisik
+NR016,"Cengkeh, kering",thiamin_mg,200.0,melebihi batas fisik

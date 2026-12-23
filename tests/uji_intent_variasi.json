@@ -1,0 +1,242 @@
+[
+ {
+  "pesan": "barusan gue makan soto ayam semangkok",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "aku udah makan roti 2 lembar sama susu",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "siang ini lauknya tongkol sama nasi",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "tadi jajan cilok 10 biji",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "sarapanku cuma pisang sebiji",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "semalem makan mie rebus pake telur",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "hitungin dong nasi goreng satu piring",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "kalo bakso semangkuk tuh berapa kalorinya",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "aku habis minum susu segelas",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "bekalku tadi nasi, tempe, sama wortel",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "gizi hari ini udah pas belum?",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "udah kenyang nih abis makan ayam bakar 2 potong",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "tadi di kantin aku beli gado gado",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "protein aku hari ini kurang gak?",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "ngemil apel 1 buah sore tadi",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "makan siangku nasi uduk sama telor",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "cek dong, ubi rebus 2 potong",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "aku sarapan bubur ayam",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "kalori yang masuk udah berapa",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "tadi makan sate 5 tusuk",
+  "target_intent": "cek_menu"
+ },
+ {
+  "pesan": "bingung mau makan apa besok, kasih saran dong",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "susunin makanan buat seharian ya",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "ada ide bekal sekolah gak?",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "enaknya sarapan apa ya yang sehat",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "tolong atur jadwal makanku hari ini",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "kasih aku menu bergizi",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "menu buat nanti malam apa ya",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "rekomendasiin lauk yang bagus buat besok",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "mau dong daftar makanan sehari",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "bikinin menu makan buat anak sekolah",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "besok aku sebaiknya makan apa",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "saranin masakan yang seimbang",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "minta menu yang gampang dimasak",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "buat menu baru dong",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "ibuku nanya, hari ini masak apa biar sehat",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "tolong rancang pola makan seharian",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "pengen makan sehat, menunya apa aja",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "kasih contoh menu pagi siang malam",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "menu hari ini apa",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "rekomendasi makanan buat besok pagi",
+  "target_intent": "minta_rencana_menu"
+ },
+ {
+  "pesan": "hai min",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "kamu bisa ngapain aja sih",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "makasih ya udah dibantu",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "vitamin c itu buat apa",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "kenapa sih harus sarapan",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "zat besi ada di makanan apa",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "selamat malam",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "cara pakainya gimana",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "apa akibatnya kalau kurang kalsium",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "lemak itu jahat gak sih",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "siapa yang bikin kamu",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "serat gunanya apa ya",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "oke sip",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "jam berapa sekarang",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "apa itu AKG",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "kalau kebanyakan gula kenapa",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "halo ada orang?",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "karbohidrat itu apa",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "protein hewani sama nabati bedanya apa",
+  "target_intent": "bantuan"
+ },
+ {
+  "pesan": "aku lagi sedih nih",
+  "target_intent": "bantuan"
+ }
+]

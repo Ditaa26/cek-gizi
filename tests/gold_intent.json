@@ -1,0 +1,173 @@
+[
+ {
+  "pesan": "aku makan 2 piring nasi putih sama 1 potong ayam goreng dan sayur bayam",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "nasi",
+   "ayam",
+   "bayam"
+  ]
+ },
+ {
+  "pesan": "tadi sarapan nasi uduk dan 1 butir telur balado",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "nasi uduk",
+   "telur"
+  ]
+ },
+ {
+  "pesan": "aku makan 2 potong tempe mendoan dan minum segelas susu",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "tempe",
+   "susu"
+  ]
+ },
+ {
+  "pesan": "tadi siang aku makan 1 mangkok bakso sapi kuah",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "bakso"
+  ]
+ },
+ {
+  "pesan": "makan malamku 1 piring bihun goreng dan telur ceplok",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "bihun",
+   "telur"
+  ]
+ },
+ {
+  "pesan": "aku makan 2 piring nasi, telor dadar sama sayur bayam",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "nasi",
+   "telor",
+   "bayam"
+  ]
+ },
+ {
+  "pesan": "tadi ngemil 2 buah pisang goreng",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "pisang goreng"
+  ]
+ },
+ {
+  "pesan": "berapa total kalori makanan yang sudah masuk hari ini?",
+  "target_intent": "cek_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "sudah cukup belum gizinya dari makanan tadi?",
+  "target_intent": "cek_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "total giziku hari ini berapa ya?",
+  "target_intent": "cek_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "hari ini saya makan tempe, sayur sop, nasi putih dan buah pisang, gizi saya berapa?",
+  "target_intent": "cek_menu",
+  "makanan_wajib": [
+   "tempe",
+   "sayur sop",
+   "nasi putih",
+   "pisang"
+  ]
+ },
+ {
+  "pesan": "besok aku mau masak, rekomendasi menu sehat bergizi dong",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "besok masak apa ya yang sehat?",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "rekomendasikan menu makan siang dan malam yang sehat dong",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "buatkan rencana menu sarapan, makan siang, sama makan malam tapi aku alergi udang",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "tolong saran menu harian untuk siswa sma",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "bisa buatkan rencana makan bergizi buat besok?",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "minta ide menu makanan tanpa ikan dan cumi",
+  "target_intent": "minta_rencana_menu",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "kenapa tubuh remaja membutuhkan banyak protein?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "apa bedanya karbohidrat kompleks dengan karbohidrat sederhana?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "berapa kebutuhan kalori harian untuk anak laki-laki usia 16 tahun?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "apakah telur dadar mengandung lebih banyak lemak dibanding telur rebus?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "apa manfaat serat pangan untuk sistem pencernaan kita?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "perutku melilit dan mual habis makan pedas, harus minum obat apa?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "halo selamat pagi asisten gizi!",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "hai, siapa namamu dan apa tugasmu?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "terima kasih banyak atas bantuannya ya",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "siapakah presiden pertama amerika serikat?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ },
+ {
+  "pesan": "apa ibukota negara prancis?",
+  "target_intent": "bantuan",
+  "makanan_wajib": []
+ }
+]

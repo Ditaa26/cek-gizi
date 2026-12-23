@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cek Gizi — asisten gizi untuk remaja</title>
+<meta name="description" content="Ceritakan makananmu, Cek Gizi menghitung gizinya dan membandingkannya dengan kebutuhan harianmu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EF; --paper:#FFFFFF; --ink:#2F211A; --ink2:#6B5647; --line:#EADFD2;
+  --caramel:#C77D3E; --caramel-d:#A9632A; --caramel-s:#F6E6D5;
+  --sage:#5E8C61; --sage-s:#E4EFE0; --amber:#D9A441; --amber-s:#FBF0D5; --rose:#C2563F; --rose-s:#F9E1DB;
+  --r:22px; --shadow:0 10px 30px -12px rgba(75,45,20,.25); --shadow-s:0 4px 14px -6px rgba(75,45,20,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px)}
+body:before{width:520px;height:520px;right:-160px;top:-120px;background:radial-gradient(circle,#F6E0C6 0,transparent 70%)}
+body:after{width:620px;height:620px;left:-220px;bottom:-200px;background:radial-gradient(circle,#E6EFDD 0,transparent 70%)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--caramel-d)}
+.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--caramel)}
+.lead{color:var(--ink2);font-size:18px;max-width:60ch}
+section{padding:84px 0}
+
+/* NAV */
+nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1120px;padding:0 22px}
+.nav-in{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:9px 12px 9px 18px;box-shadow:var(--shadow-s)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--sage) 0 62%,var(--caramel) 62% 100%);display:grid;place-items:center}
+.logo i:after{content:"";width:14px;height:14px;border-radius:50%;background:#fff}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
+.links a:hover{background:var(--caramel-s);color:var(--ink)}
+.links a.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;background:var(--caramel);color:#fff;text-decoration:none;transition:.2s;box-shadow:0 8px 20px -8px rgba(199,125,62,.8)}
+.btn:hover{background:var(--caramel-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:9px 16px;font-size:14px}
+
+/* HERO */
+.hero{padding:70px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:800;letter-spacing:-.035em;margin:18px 0 20px}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:-4px;right:-4px;bottom:4px;height:.34em;background:var(--caramel-s);z-index:-1;border-radius:99px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:var(--shadow-s)}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--ink2)}
+.preview{position:relative;min-height:430px}
+.orb{position:absolute;border-radius:50%}
+.o1{width:300px;height:300px;right:10px;top:10px;background:var(--caramel-s)}
+.o2{width:120px;height:120px;left:6px;bottom:30px;background:var(--sage-s)}
+.o3{width:46px;height:46px;right:0;bottom:90px;background:var(--amber)}
+.pv-card{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow);opacity:0;transform:translateY(14px);animation:naik .7s forwards}
+.pv1{left:0;top:30px;max-width:250px;background:var(--caramel);color:#fff;border:0;border-bottom-right-radius:6px;animation-delay:.3s}
+.pv2{right:0;top:128px;max-width:290px;border-bottom-left-radius:6px;animation-delay:1.1s}
+.pv3{left:30px;bottom:44px;width:300px;animation-delay:1.9s}
+.pv-card small{display:block;opacity:.75;font-size:12px;margin-bottom:2px}
+.mini-rings{display:flex;gap:10px;margin-top:8px}
+.mini-rings div{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;position:relative}
+.mini-rings div:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.mini-rings span{position:relative}
+.float{animation:melayang 6s ease-in-out infinite}
+@keyframes naik{to{opacity:1;transform:none}}
+@keyframes melayang{50%{transform:translateY(-8px)}}
+
+/* generic cards */
+.head{display:grid;gap:14px;margin-bottom:38px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-s);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;background:var(--caramel-s);color:var(--caramel-d)}
+.ico.g{background:var(--sage-s);color:var(--sage)}.ico.a{background:var(--amber-s);color:#A87A1F}.ico.r{background:var(--rose-s);color:var(--rose)}
+.ico svg{width:26px;height:26px}
+.card h3{font-size:19px;margin-bottom:8px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* tentang */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.about-box{background:var(--ink);color:#fff;border-radius:32px;padding:34px;position:relative;overflow:hidden}
+.about-box:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(199,125,62,.35)}
+.about-box h3{font-size:24px;margin-bottom:12px;position:relative}
+.about-box p{color:#E9DCCF;position:relative;margin:0 0 10px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative}
+.flow span{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.flow b{color:var(--caramel)}
+
+/* cara pakai */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.step{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;text-align:left;cursor:pointer;transition:.25s;position:relative}
+.step:hover{border-color:var(--caramel)}
+.step.on{border-color:var(--caramel);background:linear-gradient(180deg,#fff,var(--caramel-s));box-shadow:var(--shadow)}
+.num{width:42px;height:42px;border-radius:50%;background:var(--caramel-s);color:var(--caramel-d);display:grid;place-items:center;font-weight:800;margin-bottom:14px;transition:.25s}
+.step.on .num{background:var(--caramel);color:#fff}
+.step h3{font-size:17px;margin-bottom:6px}.step p{margin:0;font-size:14.5px;color:var(--ink2)}
+.contoh{margin-top:18px;background:var(--paper);border:1px dashed var(--caramel);border-radius:var(--r);padding:18px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.contoh q{font-weight:700;font-size:17px;quotes:"“" "”"}
+
+/* sumber */
+.src{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.src .card{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+.src .ico{grid-row:span 3;margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sage-s);color:var(--sage);margin-top:10px;justify-self:start}
+.kalk{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;box-shadow:var(--shadow-s)}
+.kalk label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.kalk select,.kalk input[type=range]{width:100%}
+select,input[type=number]{font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+select:focus,input:focus{outline:none;border-color:var(--caramel);box-shadow:0 0 0 4px var(--caramel-s)}
+input[type=range]{accent-color:var(--caramel)}
+.rumus{font-size:15px;color:var(--ink2);background:var(--cream);border-radius:16px;padding:14px 16px;margin-top:14px}
+.hasil{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.03em;color:var(--caramel-d)}
+.hasil small{font-size:18px;color:var(--ink2);font-weight:600;margin-left:6px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--caramel);transition:width .5s}
+.catatan{margin-top:22px;background:var(--amber-s);border-radius:18px;padding:16px 20px;color:#6C5316;font-size:14.5px}
+
+/* CHAT */
+.chat-sec{background:linear-gradient(180deg,transparent,rgba(246,230,213,.55))}
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:var(--amber-s);border:1px solid #F0DDAA;color:#6C5316;border-radius:16px;padding:12px 16px;font-size:13.5px;margin-bottom:18px}
+.chat-grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.side{display:grid;gap:16px;position:sticky;top:96px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow-s)}
+.panel h4{font-size:15px;margin-bottom:12px}
+.panel.shake{animation:getar .5s}
+@keyframes getar{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:9px 8px;font-weight:700;font-size:14px;color:var(--ink2);transition:.2s}
+.seg button.on{background:var(--ink);color:#fff}
+.profil-info{font-size:13px;color:var(--ink2);background:var(--cream);border-radius:14px;padding:10px 12px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--ink);transition:.2s;text-align:left}
+.chip:hover{border-color:var(--caramel);background:var(--caramel-s);transform:translateY(-1px)}
+.grp{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:12px 0 8px}
+.grp:first-of-type{margin-top:0}
+.win{background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:min(78vh,720px);min-height:520px}
+.win-h{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#FFFBF6)}
+.ava{width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--sage) 0 62%,var(--caramel) 62% 100%);display:grid;place-items:center;flex:none}
+.ava:after{content:"";width:20px;height:20px;border-radius:50%;background:#fff}
+.win-h b{display:block;line-height:1.2}.win-h small{color:var(--ink2);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 3px var(--sage-s)}
+.win-h .btn{margin-left:auto}
+#log{flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;background:linear-gradient(180deg,#FFFDFA,#FFF8F0)}
+.row{display:flex;gap:10px;align-items:flex-end;animation:masuk .35s both}
+.row.u{justify-content:flex-end}
+.row .ava{width:32px;height:32px}.row .ava:after{width:15px;height:15px}
+@keyframes masuk{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.bub{padding:12px 16px;border-radius:20px;max-width:min(86%,640px);background:#F5EEE6;border-bottom-left-radius:6px;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.u .bub{background:var(--ink);color:#fff;border-bottom-left-radius:20px;border-bottom-right-radius:6px}
+.bub.wide{width:min(100%,760px);max-width:none;white-space:normal;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.bub .ringkas{font-weight:700;font-size:16px;margin-bottom:12px;white-space:normal}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--caramel);animation:loncat 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes loncat{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rg{text-align:center;background:var(--cream);border-radius:18px;padding:12px 6px 10px}
+.rg svg{width:70px;height:70px;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:8;stroke-linecap:round}
+.rg .bg{stroke:#EADFD2}
+.rg .fg{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rg .pct{margin-top:-52px;height:34px;font-weight:800;font-size:14px;display:grid;place-items:center}
+.rg b{display:block;font-size:13px;margin-top:20px}
+.rg small{color:var(--ink2);font-size:11.5px;display:block;line-height:1.3}
+.st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;margin-top:4px}
+.st.belum{background:var(--amber-s);color:#8A6313}.st.ok{background:var(--sage-s);color:#3F6F43}.st.lebih{background:var(--rose-s);color:#9B3A27}
+.saran{margin-top:14px;font-size:14px}
+.saran .chip{cursor:default;font-size:13px;padding:6px 12px;background:var(--sage-s);border-color:transparent;color:#3F6F43}
+.saran .chip:hover{transform:none;background:var(--sage-s);border-color:transparent}
+details{margin-top:12px;font-size:13.5px;color:var(--ink2)}
+details summary{cursor:pointer;font-weight:700;color:var(--caramel-d)}
+details p{margin:6px 0 0;white-space:pre-wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+/* menu */
+.menu h4{font-size:18px;margin-bottom:14px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mw{background:var(--cream);border-radius:20px;padding:14px}
+.mw h5{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.mw h5:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--caramel)}
+.mw.f1 h5:before{background:var(--sage)}.mw.f2 h5:before{background:var(--amber)}
+.it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed #E5D6C5;font-size:13.5px}
+.it span b{font-weight:600}.it small{color:var(--ink2);margin-left:4px}
+.mini{border:1.5px solid var(--caramel);color:var(--caramel-d);background:#fff;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;transition:.2s;flex:none}
+.mini:hover:not(:disabled){background:var(--caramel);color:#fff}
+.mini:disabled{opacity:.35;cursor:default}
+.mini.full{display:block;width:100%;margin-top:10px;padding:7px;border-radius:12px}
+.opsi{display:grid;gap:6px;padding:8px 0 4px;animation:masuk .25s both}
+.opsi .lab{font-size:12px;font-weight:700;color:var(--ink2)}
+.opsi button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font-size:12.5px;transition:.2s}
+.opsi button:hover{border-color:var(--sage);background:var(--sage-s)}
+.flash{animation:kedip 1s}
+@keyframes kedip{0%{background:var(--sage-s)}100%{background:var(--cream)}}
+.sum{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum div{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:13px}
+.sum b{font-size:19px;display:block}
+.sum .bar{margin-top:8px;height:8px}
+.ket{margin-top:12px;font-size:13px;color:var(--ink2)}.ket p{margin:3px 0}
+.composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:13px 20px;font:inherit;background:var(--cream)}
+.composer input:focus{outline:none;border-color:var(--caramel);box-shadow:0 0 0 4px var(--caramel-s);background:#fff}
+.send{width:50px;height:50px;border-radius:50%;border:0;background:var(--caramel);color:#fff;display:grid;place-items:center;transition:.2s;flex:none}
+.send:hover{background:var(--caramel-d);transform:scale(1.06)}
+.send svg{width:22px;height:22px}
+.toast{position:fixed;z-index:120;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:99;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+footer b{color:var(--ink)}
+
+@media(max-width:960px){
+  .hero-grid,.about,.kalk{grid-template-columns:1fr}
+  .grid4,.steps{grid-template-columns:repeat(2,1fr)}
+  .chat-grid{grid-template-columns:1fr}.side{position:static}
+  .preview{min-height:400px}
+}
+@media(max-width:640px){
+  section{padding:58px 0}
+  .grid4,.steps,.grid3,.src,.mgrid,.sum{grid-template-columns:1fr}
+  .rings{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+  .nav-in{justify-content:space-between}
+  .nav-in .btn{margin-left:auto}
+  .pv3{width:250px}.pv2{max-width:230px}
+  .win{height:78vh}
+}
+
+/* ===== CHAT MENGAMBANG ===== */
+.ajak{background:var(--ink);color:#fff;border-radius:32px;padding:38px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+.ajak:after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(199,125,62,.35)}
+.ajak>*{position:relative;z-index:1}
+#fab{position:fixed;right:24px;bottom:24px;z-index:80;display:flex;align-items:center;gap:10px;border:0;background:var(--caramel);color:#fff;font-weight:800;border-radius:999px;padding:15px 22px 15px 18px;box-shadow:0 14px 30px -10px rgba(120,60,15,.7);transition:.25s}
+#fab:hover{transform:translateY(-3px) scale(1.03);background:var(--caramel-d)}
+#fab svg{width:26px;height:26px}
+#fab .ping{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--sage);border:2px solid #fff}
+#fab .ping:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sage);animation:denyut 1.8s infinite}
+@keyframes denyut{to{transform:scale(2.2);opacity:0}}
+#fab.sembunyi{opacity:0;pointer-events:none;transform:scale(.7)}
+#widget{position:fixed;z-index:90;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 70px -20px rgba(60,30,10,.5);overflow:hidden;container-type:inline-size;min-width:320px;min-height:420px;transform-origin:bottom right}
+#widget[hidden]{display:none}
+#widget.muncul{animation:buka .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes buka{from{opacity:0;transform:scale(.6) translateY(30px)}}
+#widget.tutup{animation:ciut .22s forwards}
+@keyframes ciut{to{opacity:0;transform:scale(.6) translateY(30px)}}
+.wd-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:linear-gradient(180deg,#fff,#FFFBF6);border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+.wd-h:active{cursor:grabbing}
+.wd-t{flex:1;min-width:0}.wd-t b{display:block;line-height:1.2}.wd-t small{color:var(--ink2);font-size:12px;display:flex;align-items:center;gap:6px}
+.ib{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink2);display:grid;place-items:center;transition:.2s;flex:none}
+.ib:hover{background:var(--caramel-s);color:var(--caramel-d)}
+.ib svg{width:18px;height:18px}
+.wd-prof{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.wd-prof.shake{animation:getar .5s}
+.pf{display:flex;align-items:center;gap:8px}.pf label{font-size:13px;font-weight:700;color:var(--ink2)}
+.pf input{width:72px;padding:7px 10px;border-radius:12px}
+.wd-prof .seg{flex:1;min-width:190px}.wd-prof .seg button{padding:7px 6px;font-size:13px}
+.wd-prof .profil-info{flex-basis:100%;margin:0;background:transparent;padding:0;font-size:12.5px}
+#widget #log{padding:16px 14px;gap:12px;min-height:0}
+.wd-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-top:1px solid var(--line);scrollbar-width:thin;flex:none}
+.wd-chips .chip{white-space:nowrap;flex:none;font-size:13px;padding:7px 12px}
+#widget .composer{padding:10px 12px 12px}
+#widget .composer input{padding:11px 16px;min-width:0}
+#widget .send{width:44px;height:44px}
+.grip{position:absolute;width:24px;height:24px;z-index:5;touch-action:none}
+.g-tl{left:3px;top:3px;cursor:nwse-resize}.g-tr{right:3px;top:3px;cursor:nesw-resize}.g-bl{left:3px;bottom:3px;cursor:nesw-resize}.g-br{right:3px;bottom:3px;cursor:nwse-resize}
+.g-br:after{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-right:2.5px solid #C9B8A6;border-bottom:2.5px solid #C9B8A6;border-radius:0 0 4px 0}
+body.menarik{user-select:none;cursor:grabbing}
+body.menarik #widget{transition:none}
+@container (max-width:620px){
+  .mgrid{grid-template-columns:1fr}.rings{grid-template-columns:repeat(2,1fr)}.sum{grid-template-columns:1fr}
+  .bub{max-width:92%}
+}
+@container (min-width:900px){ .rings{grid-template-columns:repeat(4,1fr)} }
+@media(max-width:640px){
+  #widget{inset:0!important;width:auto!important;height:auto!important;border-radius:0;border:0;min-width:0;min-height:0}
+  .wd-h{cursor:default}.grip,#maks{display:none}
+  #fab span{display:none}#fab{padding:16px;right:16px;bottom:16px}
+}
+
+/* ===== MASKOT Zizi (karakter orisinal) ===== */
+.maskot{display:block;width:100%;height:100%;overflow:visible}
+.maskot .badan{animation:mk-napas 3.2s ease-in-out infinite;transform-origin:100px 196px}
+.maskot .daun{animation:mk-daun 3.6s ease-in-out infinite;transform-origin:100px 38px}
+.maskot .mata{animation:mk-kedip 4.6s infinite;transform-origin:100px 92px}
+.maskot .bola{transform:translate(var(--px,0px),var(--py,0px));transition:transform .12s ease-out}
+.maskot .mu-senang,.maskot .mu-mikir,.maskot .mu-bingung,.maskot .mata-senang,.maskot .pikir,.maskot .kilat{display:none}
+.maskot .lengan{transform-origin:134px 152px}
+.maskot[data-s=senang] .mu-diam,.maskot[data-s=semangat] .mu-diam,.maskot[data-s=makan] .mu-diam,.maskot[data-s=geli] .mu-diam{display:none}
+.maskot[data-s=senang] .mu-senang,.maskot[data-s=semangat] .mu-senang,.maskot[data-s=makan] .mu-senang,.maskot[data-s=geli] .mu-senang{display:block}
+.maskot[data-s=senang] .mata,.maskot[data-s=semangat] .mata,.maskot[data-s=geli] .mata{display:none}
+.maskot[data-s=senang] .mata-senang,.maskot[data-s=semangat] .mata-senang,.maskot[data-s=geli] .mata-senang{display:block}
+.maskot[data-s=senang] .kilat,.maskot[data-s=semangat] .kilat{display:block}
+.maskot[data-s=semangat] .lengan,.maskot[data-s=lambai] .lengan{animation:mk-lambai .5s ease-in-out infinite alternate}
+.maskot[data-s=mikir] .mu-diam{display:none}.maskot[data-s=mikir] .mu-mikir{display:block}
+.maskot[data-s=mikir] .bola{transform:translate(5px,-5px)}
+.maskot[data-s=mikir] .pikir{display:block}.maskot[data-s=mikir] .pikir circle{animation:mk-pikir 1.2s infinite}
+.maskot[data-s=mikir] .pikir circle:nth-child(2){animation-delay:.2s}.maskot[data-s=mikir] .pikir circle:nth-child(3){animation-delay:.4s}
+.maskot[data-s=bingung] .mu-diam{display:none}.maskot[data-s=bingung] .mu-bingung{display:block}
+.maskot[data-s=makan] .mu-senang{animation:mk-kunyah .28s ease-in-out infinite alternate;transform-origin:100px 112px}
+.maskot[data-s=geli] .badan{animation:mk-geli .18s ease-in-out 4 alternate}
+.maskot[data-s=lambai] .mu-diam{display:none}.maskot[data-s=lambai] .mu-senang{display:block;transform:scale(.75);transform-origin:100px 112px}
+@keyframes mk-napas{50%{transform:translateY(-5px)}}
+@keyframes mk-daun{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes mk-kedip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes mk-lambai{from{transform:rotate(-8deg)}to{transform:rotate(-48deg)}}
+@keyframes mk-pikir{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes mk-kunyah{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes mk-geli{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.preview{min-height:560px}.pv3{bottom:182px}
+.mk-hero{position:absolute;right:10px;bottom:0;width:170px;height:178px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mk-hero:hover .maskot .badan{animation-duration:1.6s}
+.mk-bubble{position:absolute;right:190px;bottom:44px;width:172px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:9px 13px;font-size:13px;line-height:1.4;font-weight:600;box-shadow:var(--shadow-s);transition:opacity .3s,transform .3s;z-index:4}
+.mk-bubble.ganti{opacity:0;transform:translateY(6px)}
+.mk-bubble button{display:block;margin-top:6px;border:0;background:var(--caramel);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:4px 11px}
+.ava.mk{background:#fff;border:2px solid var(--caramel-s);overflow:hidden}.ava.mk:after{display:none}
+.ava.mk .maskot{width:120%;height:120%;margin:-6% 0 0 -10%}
+#fab .fab-mk{width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:block}
+#fab .fab-mk .maskot{width:125%;height:125%;margin:-8% 0 0 -12%}
+.fab-tip{position:fixed;right:28px;bottom:92px;z-index:79;background:#fff;border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:9px 14px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:.35s}
+.fab-tip.on{opacity:1;transform:none}
+@media(max-width:960px){.preview{min-height:540px}.pv3{bottom:170px}}
+
+/* ===== Halaman Info Gizi ===== */
+.hal-info{position:fixed;inset:0;z-index:60;background:var(--cream);overflow-y:auto;animation:masuk .3s both}
+.hal-info[hidden],.hal-info [hidden]{display:none!important}
+.hi-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 22px;background:rgba(251,246,239,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hi-bar a{text-decoration:none;font-weight:700;color:var(--caramel-d)}.hi-bar b{font-size:17px}
+.hi-wrap{padding-top:34px;padding-bottom:110px}
+.hi-head{display:grid;grid-template-columns:1fr 170px;gap:24px;align-items:end;margin-bottom:22px}
+.hi-head .lead{margin:10px 0 18px}
+.hi-cari{width:100%;max-width:520px;border:1.5px solid var(--line);border-radius:999px;padding:13px 20px;font:inherit;background:#fff;outline:0;box-shadow:var(--shadow-s)}
+.hi-cari:focus{border-color:var(--caramel)}
+.hi-mk{width:170px;height:170px}
+.hi-kat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.hi-kat button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.hi-kat button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.hi-kartu{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow-s);text-decoration:none;color:inherit;transition:.2s}
+.hi-kartu:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.hi-kartu small{font-weight:800;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.hi-kartu h3{font-size:17.5px}
+.hi-kartu p{margin:0;color:var(--ink2);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hi-kartu em{font-style:normal;font-weight:700;color:var(--caramel-d);font-size:13.5px;margin-top:auto}
+.hi-kosong{grid-column:1/-1;text-align:center;color:var(--ink2);padding:40px 0}
+.hi-lencana{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.hi-lencana.ya{background:var(--sage-s);color:#3F6B43}.hi-lencana.tidak{background:#EEE7DF;color:#6B5647}
+.hi-zizi{border-radius:16px;padding:12px 16px;font-size:14.5px;margin:0 0 18px}
+.hi-zizi.ya{background:var(--sage-s);color:#2F5133}.hi-zizi.tidak{background:#F1EAE0;color:#4D3D31;border:1px dashed #C9B8A6}
+.hi-tabel{border-collapse:collapse;width:100%;min-width:680px;background:#fff;border:1px solid var(--line);font-size:14px}
+.hi-tabel th,.hi-tabel td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.hi-tabel thead th{background:var(--caramel-s);text-align:right;font-size:12.5px}.hi-tabel th[scope=row],.hi-tabel thead th:first-child{text-align:left;background:#FBF3E8}
+.hi-legenda{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px;font-size:13.5px;color:var(--ink2)}
+.hi-detail{max-width:760px}.hi-detail:has(.hi-tabel){max-width:100%}
+.hi-detail h2{margin:10px 0 18px}
+.hi-poin{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.hi-poin li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 18px 15px 56px;position:relative;font-size:16.5px;box-shadow:var(--shadow-s)}
+.hi-poin li:before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--caramel-s);color:var(--caramel-d);font-weight:800;display:grid;place-items:center;font-size:14px}
+.hi-aksi{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.hi-lain{margin-top:28px}.hi-lain h4{margin-bottom:10px;font-size:15px;color:var(--ink2)}
+.hi-lain .hi-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.hi-catatan{margin-top:34px;font-size:13px;color:var(--ink2);max-width:70ch}
+@media(max-width:640px){.hi-head{grid-template-columns:1fr}.hi-mk{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.pv-card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#atas"><i></i>Cek Gizi</a>
+    <div class="links" id="links">
+      <a href="#tentang">Tentang</a><a href="#gunanya">Gunanya</a><a href="#cara">Cara pakai</a><a href="#sumber">Sumber data</a><a href="#info">Info Gizi</a><a href="#chat">Coba chat</a>
+    </div>
+    <a class="btn sm" href="#chat">Mulai ngobrol</a>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Asisten gizi untuk siswa TK–SMA</span>
+      <h1>Ceritakan makananmu, <em>kami hitung gizinya.</em></h1>
+      <p class="lead">Cukup ketik “tadi aku makan nasi, telur, dan bayam”. Cek Gizi menghitung energi dan zat gizinya, membandingkannya dengan kebutuhan hariannya, lalu menyarankan apa yang masih kurang.</p>
+      <div class="cta">
+        <a class="btn" href="#chat">Coba sekarang →</a>
+        <a class="btn ghost" href="#cara">Lihat cara pakai</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-hitung="1146">0</b><span>bahan makanan TKPI 2020</span></div>
+        <div class="stat"><b data-hitung="5">0</b><span>kelompok umur (4–18 tahun)</span></div>
+        <div class="stat"><b data-hitung="8">0</b><span>zat gizi yang dihitung</span></div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="orb o1 float"></div><div class="orb o2 float" style="animation-delay:1s"></div><div class="orb o3 float" style="animation-delay:2s"></div>
+      <div class="pv-card pv1"><small>Kamu</small>tadi pagi aku makan nasi putih sama telur</div>
+      <div class="pv-card pv2"><small>Zizi</small>Hari ini totalnya <b>355 kkal</b>, protein 11.3 g. Masih kurang kalsium dan serat.</div>
+      <div class="mk-hero" id="mkHero" role="button" tabindex="0" aria-label="Zizi, maskot Cek Gizi. Klik untuk menyapa" aria-hidden="false"><div class="mk-bubble" id="mkBubble"></div><span data-mk="besar" data-aktif style="display:block;width:100%;height:100%"></span></div>
+      <div class="pv-card pv3"><small>Kecukupan hari ini</small>
+        <div class="mini-rings">
+          <div style="background:conic-gradient(var(--amber) 0 19%,#EADFD2 0)"><span>19%</span></div>
+          <div style="background:conic-gradient(var(--amber) 0 21%,#EADFD2 0)"><span>21%</span></div>
+          <div style="background:conic-gradient(var(--amber) 0 28%,#EADFD2 0)"><span>28%</span></div>
+          <div style="background:conic-gradient(var(--sage) 0 98%,#EADFD2 0)"><span>98%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="tentang">
+  <div class="wrap about">
+    <div class="head reveal" style="margin:0">
+      <span class="eyebrow">Web apa ini?</span>
+      <h2>Chatbot gizi yang menghitung, bukan menebak.</h2>
+      <p class="lead">Cek Gizi adalah aplikasi web berbasis chat untuk membantu siswa mengetahui kecukupan gizi dari makanan sehari-hari. Kamu menulis dengan bahasa biasa, sistem memahami makanannya, lalu menghitung gizinya dengan rumus dan data resmi.</p>
+    </div>
+    <div class="about-box reveal">
+      <h3>Bagaimana cara kerjanya?</h3>
+      <p>Dua model machine learning memahami kalimatmu. Perhitungan gizinya sendiri memakai rumus dan tabel resmi, jadi angkanya selalu bisa ditelusuri.</p>
+      <div class="flow"><span>Kalimatmu</span><b>→</b><span>Pahami maksud</span><b>→</b><span>Cocokkan makanan</span><b>→</b><span>Hitung gizi</span><b>→</b><span>Bandingkan AKG</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gunanya">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Gunanya apa?</span><h2>Empat hal yang bisa kamu lakukan di sini</h2></div>
+    <div class="grid4">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></div><h3>Hitung gizi</h3><p>Energi, protein, lemak, karbohidrat, serat, zat besi, kalsium, dan vitamin A dari makanan yang kamu ceritakan.</p></div>
+      <div class="card reveal"><div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Bandingkan dengan AKG</h3><p>Lihat mana yang belum terpenuhi, sudah cukup, atau berlebih menurut umur dan jenis kelaminmu.</p></div>
+      <div class="card reveal"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h10v6H4z"/></svg></div><h3>Susun menu sehari</h3><p>Usulan sarapan, makan siang, dan makan malam. Tiap makanan bisa diganti dengan satu klik.</p></div>
+      <div class="card reveal"><div class="ico r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg></div><h3>Hindari alergi</h3><p>Tulis “aku alergi telur” atau “tidak suka ikan”, menu otomatis menyesuaikan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Cara pakai</span><h2>Empat langkah, tanpa ribet</h2><p class="lead">Klik tiap langkah untuk melihat contoh kalimatnya, lalu coba langsung di chat.</p></div>
+    <div class="steps" id="steps">
+      <button class="step on reveal" data-c="tadi pagi aku makan nasi putih sama telur"><div class="num">1</div><h3>Isi profil</h3><p>Masukkan umur (4–18 tahun) dan jenis kelamin. Berat dan tinggi badan boleh diisi untuk menyesuaikan kebutuhan (opsional).</p></button>
+      <button class="step reveal" data-c="makan siang 2 piring nasi, 1 potong ayam goreng, dan sayur bayam"><div class="num">2</div><h3>Ceritakan makananmu</h3><p>Tulis seperti biasa. Jumlah boleh disebut (2 piring, 150 gram) atau dikosongkan.</p></button>
+      <button class="step reveal" data-c="buatkan menu untuk hari ini"><div class="num">3</div><h3>Lihat hasil & menu</h3><p>Baca kecukupan gizimu, minta usulan menu, dan ganti makanan yang tidak cocok.</p></button>
+      <button class="step reveal" data-c="aku alergi telur, buatkan menu"><div class="num">4</div><h3>Atur pantangan</h3><p>Sebut alergi atau makanan yang tidak kamu suka. Klik “Mulai hari baru” untuk mengulang.</p></button>
+    </div>
+    <div class="contoh reveal"><div><small style="color:var(--ink2);font-weight:700">Contoh kalimat langkah <span id="cn">1</span></small><br><q id="cq">tadi pagi aku makan nasi putih sama telur</q></div><button class="btn sm" id="cobaCh">Coba di chat →</button></div>
+  </div>
+</section>
+
+<section id="sumber">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Informasi dari mana?</span><h2>Semua angka punya sumber</h2><p class="lead">Cek Gizi tidak mengarang angka. Kalau makanannya tidak ada di tabel, ia bilang belum ada datanya.</p></div>
+    <div class="src">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>TKPI 2020 (Kemenkes RI)</h3><p>Tabel Komposisi Pangan Indonesia: kandungan gizi per 100 g untuk 1.146 bahan dan masakan.</p><span class="tag">Data gizi makanan</span></div>
+      <div class="card reveal"><div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>AKG Permenkes No. 28 Tahun 2019</h3><p>Angka Kecukupan Gizi menurut kelompok umur dan jenis kelamin, dipakai sebagai patokan kebutuhan harian.</p><span class="tag">Kebutuhan harian</span></div>
+      <div class="card reveal"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Dataset resep Mendeley</h3><p>Dipakai agar sistem belajar mengenali beragam cara orang menulis nama bahan, misalnya “bwng putih”.</p><span class="tag">Untuk melatih pencocok nama</span></div>
+      <div class="card reveal"><div class="ico r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></div><h3>Rumus gizi baku</h3><p>Gizi dihitung dengan rumus per 100 g. Energi diperiksa dengan faktor Atwater (4-9-4) dan kecukupan dengan skor NAR/MAR.</p><span class="tag">Perhitungan pasti</span></div>
+    </div>
+    <div class="kalk reveal">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:6px">Coba rumusnya</h3>
+        <p style="margin:0 0 16px;color:var(--ink2)">Geser berat makanan dan lihat gizinya berubah.</p>
+        <label for="kf">Makanan</label><select id="kf"></select>
+        <label for="kg" style="margin-top:14px">Berat: <span id="kgv">150</span> gram</label><input type="range" id="kg" min="10" max="500" step="5" value="150">
+        <div class="rumus" id="krumus"></div>
+      </div>
+      <div><div class="hasil"><span id="kh">270</span><small>kkal</small></div><div style="color:var(--ink2);font-size:14px" id="kd"></div><div class="bar"><i id="kb" style="width:12%"></i></div><div style="font-size:12.5px;color:var(--ink2);margin-top:6px" id="kp"></div></div>
+    </div>
+    <div class="kalk reveal" style="display:block"><h3 style="font-size:20px;margin-bottom:10px">Rentang umur yang didukung: 4–18 tahun (TK sampai SMA)</h3><p style="margin:0 0 12px;color:var(--ink2)">Umurmu otomatis masuk ke salah satu dari 5 kelompok AKG. Dari umur 10 tahun ke atas angkanya dibedakan laki-laki dan perempuan (Permenkes 28/2019).</p><div class="chips" id="kelUmur"></div></div>
+    <div class="catatan reveal"><b>Perlu diingat.</b> Ini panduan gizi umum, bukan diagnosis. Porsi yang tidak kamu sebut dihitung memakai porsi standar dan dicatat di jawaban. Untuk kondisi medis atau alergi, tanyakan ke tenaga gizi atau dokter.</div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="wrap">
+    <div class="ajak reveal">
+      <div><span class="eyebrow" style="color:#F3C9A0">Coba langsung</span><h2 style="color:#fff;margin:10px 0">Chatnya mengambang, jadi tetap ada di halaman mana pun.</h2>
+      <p style="color:#E9DCCF;margin:0;max-width:52ch">Klik tombol bulat di pojok kanan bawah. Jendela chat bisa digeser, ditarik ukurannya, diperbesar, atau diciutkan lagi.</p></div>
+      <button class="btn" id="bukaBesar" type="button">Buka chat →</button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><b>Cek Gizi</b> · Data makanan: TKPI 2020 · Kebutuhan harian: AKG Permenkes No. 28 Tahun 2019<br>Panduan gizi umum, bukan diagnosis medis.</div></footer>
+<button id="fab" type="button" aria-label="Buka chat Cek Gizi"><span class="fab-mk" data-mk="mini" data-aktif></span><span>Chat Cek Gizi</span><i class="ping"></i></button>
+<div id="widget" role="dialog" aria-label="Chat Cek Gizi" hidden>
+  <div class="wd-h" id="drag"><div class="ava mk" data-mk="mini" data-aktif></div><div class="wd-t"><b>Cek Gizi</b><small><span class="dot"></span>online · TKPI 2020</small></div>
+    <button class="ib" id="reset" type="button" title="Mulai hari baru" aria-label="Mulai hari baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+    <button class="ib" id="maks" type="button" title="Perbesar / kecilkan" aria-label="Perbesar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+    <button class="ib" id="tutup" type="button" title="Ciutkan" aria-label="Ciutkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div class="wd-prof" id="profilPanel">
+    <div class="pf"><label for="usia">Umur</label><input id="usia" type="number" min="4" max="18" placeholder="4–18" inputmode="numeric" title="Umur 4 sampai 18 tahun"></div>
+    <div class="pf"><label for="bb">Berat</label><input id="bb" type="number" min="3" max="250" step="0.1" placeholder="kg" inputmode="decimal" title="Opsional"></div><div class="pf"><label for="tb">Tinggi</label><input id="tb" type="number" min="40" max="250" step="0.1" placeholder="cm" inputmode="decimal" title="Opsional"></div>
+    <div class="seg" id="seg"><button type="button" data-g="Perempuan">Perempuan</button><button type="button" data-g="Laki-laki">Laki-laki</button></div>
+    <div class="profil-info" id="profilInfo">Isi umur dan jenis kelamin dulu.</div>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <form class="composer" id="f" autocomplete="off">
+    <input id="pesan" placeholder="Tulis makananmu, mis. “1 piring nasi dan 1 butir telur”" maxlength="500" required>
+    <button class="send" aria-label="Kirim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </form>
+  <i class="grip g-tl" data-d="tl"></i><i class="grip g-tr" data-d="tr"></i><i class="grip g-bl" data-d="bl"></i><i class="grip g-br" data-d="br"></i>
+</div>
+
+<div id="info" class="hal-info" hidden>
+  <div class="hi-bar"><a href="#atas">← Beranda</a><b>Info Gizi</b></div>
+  <div class="wrap hi-wrap">
+    <div class="hi-head">
+      <div><span class="eyebrow">Pusat informasi</span><h2>Info seputar gizi</h2>
+        <p class="lead">Penjelasan singkat tentang zat gizi dan kebiasaan makan sehat untuk siswa TK sampai SMA. Pilih topik, atau cari yang kamu butuhkan.</p>
+        <input id="hiCari" class="hi-cari" type="search" placeholder="Cari topik, mis. protein, zat besi, sarapan" aria-label="Cari topik gizi" autocomplete="off"></div>
+      <div class="hi-mk"><span data-mk="besar" data-aktif style="display:block;width:100%;height:100%"></span></div>
+    </div>
+    <div class="hi-legenda" id="hiLegenda"><span class="hi-lencana ya">✓ Bisa ditanya ke Zizi</span><span class="hi-lencana tidak">ⓘ Hanya info di halaman</span><span>Kalau bertanda ⓘ, Zizi belum bisa menjawab pertanyaannya di chat; baca di halaman ini saja.</span></div>
+    <div class="hi-kat" id="hiKat"></div>
+    <div class="hi-grid" id="hiGrid"></div>
+    <article class="hi-detail" id="hiDetail" hidden></article>
+    <p class="hi-catatan">Ini ringkasan edukasi umum, bukan diagnosis atau saran medis. Untuk kondisi kesehatan atau alergi, tanya tenaga gizi atau dokter. Angka kebutuhan gizi harian mengacu pada AKG Permenkes No. 28 Tahun 2019.</p>
+  </div>
+</div>
+<div class="fab-tip" id="fabTip">Tanya Zizi yuk! 👋</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================================================================
+   Halaman ini memakai server Flask asli (/api/chat, /api/menu/*, /api/reset).
+   DEMO = true hanya untuk membuka file ini sendirian tanpa server (semua dijawab di browser).
+   Bentuk data yang dirender sama dengan yang dikirim server:
+   jawaban, total, persen_target, kebutuhan, status, saran, kartu{versi,waktu[],keterangan[]}
+   =================================================================== */
+const DEMO = false;
+const DATA = {"foods": [{"k": "AP001", "n": "Nasi", "r": "karbohidrat", "g": 150, "kotor": false, "v": {"energi_kal": 180.0, "protein_g": 3.0, "lemak_g": 0.3, "kh_g": 39.8, "serat_g": 0.2, "besi_mg": 0.4, "kalsium_mg": 25.0, "vit_a": 0.0}}, {"k": "AP005", "n": "Nasi merah", "r": "karbohidrat", "g": 150, "kotor": false, "v": {"energi_kal": 149.0, "protein_g": 2.8, "lemak_g": 0.4, "kh_g": 32.5, "serat_g": 0.3, "besi_mg": 0.8, "kalsium_mg": 6.0, "vit_a": 0.0}}, {"k": "AP002", "n": "Nasi tim", "r": "karbohidrat", "g": 150, "kotor": false, "v": {"energi_kal": 120.0, "protein_g": 2.4, "lemak_g": 0.4, "kh_g": 26.0, "serat_g": 0.5, "besi_mg": 0.4, "kalsium_mg": 3.0, "vit_a": 0.0}}, {"k": "BR013", "n": "Kentang rebus", "r": "karbohidrat", "g": 150, "kotor": true, "v": {"energi_kal": 52.7, "protein_g": 1.785, "lemak_g": 0.17, "kh_g": 11.475, "serat_g": 0.425, "besi_mg": 0.595, "kalsium_mg": 53.55, "vit_a": 0.0}}, {"k": "BP011", "n": "Ubi kuning kukus", "r": "karbohidrat", "g": 120, "kotor": false, "v": {"energi_kal": 100.0, "protein_g": 0.7, "lemak_g": 0.3, "kh_g": 23.8, "serat_g": 1.0, "besi_mg": 0.4, "kalsium_mg": 44.0, "vit_a": 136.5}}, {"k": "AP010", "n": "Jagung rebus", "r": "karbohidrat", "g": 150, "kotor": false, "v": {"energi_kal": 142.0, "protein_g": 5.0, "lemak_g": 0.7, "kh_g": 30.3, "serat_g": 0.8, "besi_mg": 0.8, "kalsium_mg": 5.0, "vit_a": 24.167}}, {"k": "BP008", "n": "Singkong kukus", "r": "karbohidrat", "g": 120, "kotor": false, "v": {"energi_kal": 153.0, "protein_g": 1.2, "lemak_g": 0.3, "kh_g": 36.4, "serat_g": 1.3, "besi_mg": 0.4, "kalsium_mg": 56.0, "vit_a": 0.0}}, {"k": "BP010", "n": "Talas kukus", "r": "karbohidrat", "g": 150, "kotor": false, "v": {"energi_kal": 120.0, "protein_g": 1.5, "lemak_g": 0.3, "kh_g": 28.2, "serat_g": 0.7, "besi_mg": 0.7, "kalsium_mg": 31.0, "vit_a": 0.0}}, {"k": "FP024", "n": "Ayam goreng", "r": "lauk_hewani", "g": 50, "kotor": false, "v": {"energi_kal": 275.0, "protein_g": 37.4, "lemak_g": 12.2, "kh_g": 1.3, "serat_g": 0.0, "besi_mg": 5.8, "kalsium_mg": 116.0, "vit_a": 10.0}}, {"k": "HP001", "n": "Telur dadar", "r": "lauk_hewani", "g": 50, "kotor": false, "v": {"energi_kal": 251.0, "protein_g": 16.3, "lemak_g": 19.4, "kh_g": 1.4, "serat_g": 0.0, "besi_mg": 2.5, "kalsium_mg": 62.0, "vit_a": 36.0}}, {"k": "HR002", "n": "Telur rebus", "r": "lauk_hewani", "g": 55, "kotor": true, "v": {"energi_kal": 137.06, "protein_g": 11.036, "lemak_g": 9.612, "kh_g": 0.623, "serat_g": 0.0, "besi_mg": 2.67, "kalsium_mg": 76.54, "vit_a": 57.553}}, {"k": "GR070", "n": "Ikan tongkol kukus", "r": "lauk_hewani", "g": 60, "kotor": true, "v": {"energi_kal": 100.0, "protein_g": 13.7, "lemak_g": 1.5, "kh_g": 8.0, "serat_g": 0.0, "besi_mg": 1.7, "kalsium_mg": 92.0, "vit_a": 181.0}}, {"k": "GR050", "n": "Ikan kembung kukus", "r": "lauk_hewani", "g": 60, "kotor": true, "v": {"energi_kal": 100.0, "protein_g": 17.04, "lemak_g": 2.72, "kh_g": 0.56, "serat_g": 0.56, "besi_mg": 0.64, "kalsium_mg": 108.8, "vit_a": 0.0}}, {"k": "GR068", "n": "Ikan teri kukus", "r": "lauk_hewani", "g": 20, "kotor": true, "v": {"energi_kal": 74.0, "protein_g": 10.3, "lemak_g": 1.4, "kh_g": 4.1, "serat_g": 0.0, "besi_mg": 3.9, "kalsium_mg": 972.0, "vit_a": 13.0}}, {"k": "HR011", "n": "Telur puyuh rebus", "r": "lauk_hewani", "g": 50, "kotor": true, "v": {"energi_kal": 116.0, "protein_g": 10.7, "lemak_g": 7.0, "kh_g": 1.6, "serat_g": 0.0, "besi_mg": 3.5, "kalsium_mg": 65.0, "vit_a": 108.333}}, {"k": "GP021", "n": "Pepes ikan mujair", "r": "lauk_hewani", "g": 60, "kotor": false, "v": {"energi_kal": 121.0, "protein_g": 21.7, "lemak_g": 2.8, "kh_g": 0.8, "serat_g": 0.0, "besi_mg": 1.6, "kalsium_mg": 83.0, "vit_a": 8.0}}, {"k": "FP046", "n": "Empal daging sapi", "r": "lauk_hewani", "g": 40, "kotor": false, "v": {"energi_kal": 248.0, "protein_g": 36.2, "lemak_g": 6.9, "kh_g": 10.1, "serat_g": 0.0, "besi_mg": 6.4, "kalsium_mg": 131.0, "vit_a": 112.0}}, {"k": "CP076", "n": "Tempe goreng", "r": "lauk_nabati", "g": 50, "kotor": false, "v": {"energi_kal": 350.0, "protein_g": 24.5, "lemak_g": 26.6, "kh_g": 10.4, "serat_g": 4.2, "besi_mg": 4.9, "kalsium_mg": 202.0, "vit_a": 0.0}}, {"k": "CP062", "n": "Tahu goreng", "r": "lauk_nabati", "g": 50, "kotor": false, "v": {"energi_kal": 115.0, "protein_g": 9.7, "lemak_g": 8.5, "kh_g": 2.5, "serat_g": 0.1, "besi_mg": 4.1, "kalsium_mg": 229.0, "vit_a": 1.0}}, {"k": "CP005", "n": "Kacang hijau rebus", "r": "lauk_nabati", "g": 80, "kotor": false, "v": {"energi_kal": 109.0, "protein_g": 8.7, "lemak_g": 0.5, "kh_g": 18.3, "serat_g": 1.5, "besi_mg": 1.5, "kalsium_mg": 95.0, "vit_a": 3.0}}, {"k": "CP061", "n": "Tahu kukus", "r": "lauk_nabati", "g": 80, "kotor": false, "v": {"energi_kal": 80.0, "protein_g": 10.9, "lemak_g": 4.7, "kh_g": 0.8, "serat_g": 0.1, "besi_mg": 3.4, "kalsium_mg": 223.0, "vit_a": 19.667}}, {"k": "CP007", "n": "Kedelai rebus", "r": "lauk_nabati", "g": 40, "kotor": false, "v": {"energi_kal": 189.0, "protein_g": 20.2, "lemak_g": 8.2, "kh_g": 12.7, "serat_g": 1.6, "besi_mg": 3.9, "kalsium_mg": 91.0, "vit_a": 0.667}}, {"k": "CP009", "n": "Kacang merah rebus", "r": "lauk_nabati", "g": 70, "kotor": false, "v": {"energi_kal": 144.0, "protein_g": 10.0, "lemak_g": 1.0, "kh_g": 24.7, "serat_g": 3.5, "besi_mg": 2.8, "kalsium_mg": 144.0, "vit_a": 0.0}}, {"k": "CP014", "n": "Kacang tolo rebus", "r": "lauk_nabati", "g": 60, "kotor": false, "v": {"energi_kal": 138.0, "protein_g": 10.7, "lemak_g": 1.1, "kh_g": 22.6, "serat_g": 0.9, "besi_mg": 4.0, "kalsium_mg": 165.0, "vit_a": 0.0}}, {"k": "CP013", "n": "Kacang tanah rebus", "r": "lauk_nabati", "g": 30, "kotor": false, "v": {"energi_kal": 220.0, "protein_g": 10.6, "lemak_g": 18.0, "kh_g": 8.0, "serat_g": 1.0, "besi_mg": 1.9, "kalsium_mg": 89.0, "vit_a": 0.0}}, {"k": "DP002", "n": "Bayam rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 23.0, "protein_g": 1.2, "lemak_g": 0.6, "kh_g": 3.7, "serat_g": 1.1, "besi_mg": 0.5, "kalsium_mg": 150.0, "vit_a": 547.0}}, {"k": "DP001", "n": "Bayam kukus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 30.0, "protein_g": 1.3, "lemak_g": 0.7, "kh_g": 5.8, "serat_g": 1.2, "besi_mg": 5.7, "kalsium_mg": 239.0, "vit_a": 449.833}}, {"k": "DP020", "n": "Wortel rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 28.0, "protein_g": 0.7, "lemak_g": 0.5, "kh_g": 6.3, "serat_g": 0.8, "besi_mg": 0.6, "kalsium_mg": 46.0, "vit_a": 637.333}}, {"k": "DP003", "n": "Buncis rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 30.0, "protein_g": 2.2, "lemak_g": 0.2, "kh_g": 6.4, "serat_g": 1.5, "besi_mg": 0.5, "kalsium_mg": 107.0, "vit_a": 0.167}}, {"k": "DR141", "n": "Sawi rebus", "r": "sayur", "g": 60, "kotor": true, "v": {"energi_kal": 24.36, "protein_g": 2.001, "lemak_g": 0.261, "kh_g": 3.48, "serat_g": 2.175, "besi_mg": 2.523, "kalsium_mg": 191.4, "vit_a": 296.09}}, {"k": "DP005", "n": "Daun katuk rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 53.0, "protein_g": 5.3, "lemak_g": 0.9, "kh_g": 9.1, "serat_g": 1.2, "besi_mg": 3.1, "kalsium_mg": 185.0, "vit_a": 1855.167}}, {"k": "DP006", "n": "Daun kelor rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 61.0, "protein_g": 6.1, "lemak_g": 0.9, "kh_g": 10.0, "serat_g": 0.9, "besi_mg": 2.1, "kalsium_mg": 255.0, "vit_a": 662.0}}, {"k": "DP012", "n": "Kacang panjang rebus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 30.0, "protein_g": 2.3, "lemak_g": 0.4, "kh_g": 5.8, "serat_g": 1.4, "besi_mg": 0.8, "kalsium_mg": 71.0, "vit_a": 21.333}}, {"k": "DP019", "n": "Terung kukus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 23.0, "protein_g": 1.8, "lemak_g": 0.1, "kh_g": 4.9, "serat_g": 0.4, "besi_mg": 0.5, "kalsium_mg": 40.0, "vit_a": 16.5}}, {"k": "DP010", "n": "Daun ubi kukus", "r": "sayur", "g": 60, "kotor": false, "v": {"energi_kal": 56.0, "protein_g": 3.1, "lemak_g": 0.3, "kh_g": 13.0, "serat_g": 1.5, "besi_mg": 4.3, "kalsium_mg": 78.0, "vit_a": 879.5}}, {"k": "ER074", "n": "Pisang ambon", "r": "buah", "g": 100, "kotor": true, "v": {"energi_kal": 81.0, "protein_g": 0.75, "lemak_g": 0.6, "kh_g": 18.225, "serat_g": 1.425, "besi_mg": 0.15, "kalsium_mg": 15.0, "vit_a": 4.625}}, {"k": "ER039", "n": "Jeruk manis", "r": "buah", "g": 120, "kotor": true, "v": {"energi_kal": 32.4, "protein_g": 0.648, "lemak_g": 0.144, "kh_g": 8.064, "serat_g": 1.008, "besi_mg": 0.288, "kalsium_mg": 23.76, "vit_a": 0.0}}, {"k": "ER004", "n": "Apel", "r": "buah", "g": 100, "kotor": true, "v": {"energi_kal": 51.04, "protein_g": 0.264, "lemak_g": 0.352, "kh_g": 13.112, "serat_g": 2.288, "besi_mg": 0.264, "kalsium_mg": 5.28, "vit_a": 4.4}}, {"k": "ER105", "n": "Semangka", "r": "buah", "g": 150, "kotor": true, "v": {"energi_kal": 12.88, "protein_g": 0.23, "lemak_g": 0.092, "kh_g": 3.174, "serat_g": 0.184, "besi_mg": 0.092, "kalsium_mg": 3.22, "vit_a": 24.15}}, {"k": "ER031", "n": "Jambu biji", "r": "buah", "g": 100, "kotor": true, "v": {"energi_kal": 52.48, "protein_g": 0.738, "lemak_g": 0.246, "kh_g": 10.004, "serat_g": 1.968, "besi_mg": 0.902, "kalsium_mg": 11.48, "vit_a": 3.69}}, {"k": "ER067", "n": "Melon", "r": "buah", "g": 150, "kotor": true, "v": {"energi_kal": 21.497, "protein_g": 0.349, "lemak_g": 0.232, "kh_g": 4.532, "serat_g": 0.581, "besi_mg": 0.232, "kalsium_mg": 6.972, "vit_a": 0.097}}, {"k": "ER070", "n": "Nanas", "r": "buah", "g": 100, "kotor": true, "v": {"energi_kal": 21.2, "protein_g": 0.318, "lemak_g": 0.159, "kh_g": 5.247, "serat_g": 0.318, "besi_mg": 0.477, "kalsium_mg": 11.66, "vit_a": 1.502}}, {"k": "ER058", "n": "Mangga harumanis", "r": "buah", "g": 120, "kotor": true, "v": {"energi_kal": 29.9, "protein_g": 0.26, "lemak_g": 0.13, "kh_g": 7.735, "serat_g": 1.105, "besi_mg": 0.13, "kalsium_mg": 9.75, "vit_a": 13.0}}, {"k": "ER097", "n": "Rambutan", "r": "buah", "g": 120, "kotor": true, "v": {"energi_kal": 27.6, "protein_g": 0.36, "lemak_g": 0.04, "kh_g": 7.24, "serat_g": 0.32, "besi_mg": 0.2, "kalsium_mg": 6.4, "vit_a": 0.0}}, {"k": "ER006", "n": "Belimbing", "r": "buah", "g": 120, "kotor": true, "v": {"energi_kal": 30.96, "protein_g": 0.344, "lemak_g": 0.344, "kh_g": 7.568, "serat_g": 2.752, "besi_mg": 0.946, "kalsium_mg": 3.44, "vit_a": 4.157}}, {"k": "JR006", "n": "Susu sapi", "r": "susu", "g": 200, "kotor": false, "v": {"energi_kal": 61.0, "protein_g": 3.2, "lemak_g": 3.5, "kh_g": 4.3, "serat_g": 0.0, "besi_mg": 1.7, "kalsium_mg": 143.0, "vit_a": 41.0}}, {"k": "NP005", "n": "Kecap", "r": "lain", "g": 10, "kotor": false, "v": {"energi_kal": 71.0, "protein_g": 5.7, "lemak_g": 1.3, "kh_g": 9.0, "serat_g": 0.0, "besi_mg": 5.7, "kalsium_mg": 123.0, "vit_a": 0.0}}, {"k": "NR008", "n": "Bawang putih, segar", "r": "lain", "g": 10, "kotor": false, "v": {"energi_kal": 112.0, "protein_g": 4.5, "lemak_g": 0.2, "kh_g": 23.1, "serat_g": 0.6, "besi_mg": 1.0, "kalsium_mg": 42.0, "vit_a": 0.0}}, {"k": "NR015", "n": "Cabai rawit, segar", "r": "lain", "g": 10, "kotor": false, "v": {"energi_kal": 120.0, "protein_g": 4.7, "lemak_g": 2.4, "kh_g": 19.9, "serat_g": 15.2, "besi_mg": 2.5, "kalsium_mg": 45.0, "vit_a": 282.333}}, {"k": "QR001", "n": "Kelapa muda, air, segar", "r": "lain", "g": 150, "kotor": false, "v": {"energi_kal": 16.0, "protein_g": 0.1, "lemak_g": 0.4, "kh_g": 3.0, "serat_g": 0.0, "besi_mg": 0.2, "kalsium_mg": 15.0, "vit_a": 0.0}}, {"k": "AP086", "n": "Mie bakso", "r": "lain", "g": 200, "kotor": false, "v": {"energi_kal": 114.0, "protein_g": 5.3, "lemak_g": 3.0, "kh_g": 16.4, "serat_g": 0.1, "besi_mg": 1.9, "kalsium_mg": 286.0, "vit_a": 17.0}}, {"k": "AP024", "n": "Roti putih", "r": "lain", "g": 60, "kotor": false, "v": {"energi_kal": 248.0, "protein_g": 8.0, "lemak_g": 1.2, "kh_g": 50.0, "serat_g": 9.1, "besi_mg": 1.5, "kalsium_mg": 10.0, "vit_a": 0.0}}], "akg": [{"kelompok": "1-3", "gender": "Laki-laki", "bb": 13.0, "tb": 92.0, "energi_kal": 1350.0, "protein_g": 20.0, "lemak_g": 45.0, "kh_g": 215.0, "serat_g": 19.0, "besi_mg": 7.0, "kalsium_mg": 650.0, "vit_a": 400.0}, {"kelompok": "1-3", "gender": "Perempuan", "bb": 13.0, "tb": 92.0, "energi_kal": 1350.0, "protein_g": 20.0, "lemak_g": 45.0, "kh_g": 215.0, "serat_g": 19.0, "besi_mg": 7.0, "kalsium_mg": 650.0, "vit_a": 400.0}, {"kelompok": "4-6", "gender": "Laki-laki", "bb": 19.0, "tb": 113.0, "energi_kal": 1400.0, "protein_g": 25.0, "lemak_g": 50.0, "kh_g": 220.0, "serat_g": 20.0, "besi_mg": 10.0, "kalsium_mg": 1000.0, "vit_a": 450.0}, {"kelompok": "4-6", "gender": "Perempuan", "bb": 19.0, "tb": 113.0, "energi_kal": 1400.0, "protein_g": 25.0, "lemak_g": 50.0, "kh_g": 220.0, "serat_g": 20.0, "besi_mg": 10.0, "kalsium_mg": 1000.0, "vit_a": 450.0}, {"kelompok": "7-9", "gender": "Laki-laki", "bb": 27.0, "tb": 130.0, "energi_kal": 1650.0, "protein_g": 40.0, "lemak_g": 55.0, "kh_g": 250.0, "serat_g": 23.0, "besi_mg": 10.0, "kalsium_mg": 1000.0, "vit_a": 500.0}, {"kelompok": "7-9", "gender": "Perempuan", "bb": 27.0, "tb": 130.0, "energi_kal": 1650.0, "protein_g": 40.0, "lemak_g": 55.0, "kh_g": 250.0, "serat_g": 23.0, "besi_mg": 10.0, "kalsium_mg": 1000.0, "vit_a": 500.0}, {"kelompok": "10-12", "gender": "Laki-laki", "bb": 36.0, "tb": 145.0, "energi_kal": 2000.0, "protein_g": 50.0, "lemak_g": 65.0, "kh_g": 300.0, "serat_g": 28.0, "besi_mg": 8.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "10-12", "gender": "Perempuan", "bb": 38.0, "tb": 147.0, "energi_kal": 1900.0, "protein_g": 55.0, "lemak_g": 65.0, "kh_g": 280.0, "serat_g": 27.0, "besi_mg": 8.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "13-15", "gender": "Laki-laki", "bb": 50.0, "tb": 163.0, "energi_kal": 2400.0, "protein_g": 70.0, "lemak_g": 80.0, "kh_g": 350.0, "serat_g": 34.0, "besi_mg": 11.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "13-15", "gender": "Perempuan", "bb": 48.0, "tb": 156.0, "energi_kal": 2050.0, "protein_g": 65.0, "lemak_g": 70.0, "kh_g": 300.0, "serat_g": 29.0, "besi_mg": 15.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "16-18", "gender": "Laki-laki", "bb": 60.0, "tb": 168.0, "energi_kal": 2650.0, "protein_g": 75.0, "lemak_g": 85.0, "kh_g": 400.0, "serat_g": 37.0, "besi_mg": 11.0, "kalsium_mg": 1200.0, "vit_a": 700.0}, {"kelompok": "16-18", "gender": "Perempuan", "bb": 52.0, "tb": 159.0, "energi_kal": 2100.0, "protein_g": 65.0, "lemak_g": 70.0, "kh_g": 300.0, "serat_g": 29.0, "besi_mg": 15.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "19-29", "gender": "Laki-laki", "bb": 60.0, "tb": 168.0, "energi_kal": 2650.0, "protein_g": 65.0, "lemak_g": 75.0, "kh_g": 430.0, "serat_g": 37.0, "besi_mg": 9.0, "kalsium_mg": 1000.0, "vit_a": 650.0}, {"kelompok": "19-29", "gender": "Perempuan", "bb": 55.0, "tb": 159.0, "energi_kal": 2250.0, "protein_g": 60.0, "lemak_g": 65.0, "kh_g": 360.0, "serat_g": 32.0, "besi_mg": 18.0, "kalsium_mg": 1000.0, "vit_a": 600.0}, {"kelompok": "30-49", "gender": "Laki-laki", "bb": 60.0, "tb": 166.0, "energi_kal": 2550.0, "protein_g": 65.0, "lemak_g": 70.0, "kh_g": 415.0, "serat_g": 36.0, "besi_mg": 9.0, "kalsium_mg": 1000.0, "vit_a": 650.0}, {"kelompok": "30-49", "gender": "Perempuan", "bb": 56.0, "tb": 158.0, "energi_kal": 2150.0, "protein_g": 60.0, "lemak_g": 60.0, "kh_g": 340.0, "serat_g": 30.0, "besi_mg": 18.0, "kalsium_mg": 1000.0, "vit_a": 600.0}, {"kelompok": "50-64", "gender": "Laki-laki", "bb": 60.0, "tb": 166.0, "energi_kal": 2150.0, "protein_g": 65.0, "lemak_g": 60.0, "kh_g": 340.0, "serat_g": 30.0, "besi_mg": 9.0, "kalsium_mg": 1200.0, "vit_a": 650.0}, {"kelompok": "50-64", "gender": "Perempuan", "bb": 56.0, "tb": 158.0, "energi_kal": 1800.0, "protein_g": 60.0, "lemak_g": 50.0, "kh_g": 280.0, "serat_g": 25.0, "besi_mg": 8.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "65-80", "gender": "Laki-laki", "bb": 58.0, "tb": 164.0, "energi_kal": 1800.0, "protein_g": 64.0, "lemak_g": 50.0, "kh_g": 275.0, "serat_g": 25.0, "besi_mg": 9.0, "kalsium_mg": 1200.0, "vit_a": 650.0}, {"kelompok": "65-80", "gender": "Perempuan", "bb": 53.0, "tb": 157.0, "energi_kal": 1550.0, "protein_g": 58.0, "lemak_g": 45.0, "kh_g": 230.0, "serat_g": 22.0, "besi_mg": 8.0, "kalsium_mg": 1200.0, "vit_a": 600.0}, {"kelompok": "80+", "gender": "Laki-laki", "bb": 58.0, "tb": 164.0, "energi_kal": 1600.0, "protein_g": 64.0, "lemak_g": 45.0, "kh_g": 235.0, "serat_g": 22.0, "besi_mg": 9.0, "kalsium_mg": 1200.0, "vit_a": 650.0}, {"kelompok": "80+", "gender": "Perempuan", "bb": 53.0, "tb": 157.0, "energi_kal": 1400.0, "protein_g": 58.0, "lemak_g": 40.0, "kh_g": 200.0, "serat_g": 20.0, "besi_mg": 8.0, "kalsium_mg": 1200.0, "vit_a": 600.0}], "peng": [{"topik": "Protein Nabati vs Hewani", "kk": ["nabati", "hewani", "protein nabati", "protein hewani", "beda nabati hewani", "perbedaan nabati dan hewani", "sumber protein"], "inti": ["Sumber protein nabati berasal dari tumbuhan: tempe, tahu, kacang kedelai, kacang hijau, kacang merah, edamame, dan biji-bijian.", "Susu, keju, yoghurt, dan telur TERMASUK protein hewani, BUKAN protein nabati.", "Protein hewani (daging ayam, ikan, telur, daging sapi, susu) umumnya mengandung asam amino esensial yang lengkap.", "Protein nabati umumnya memiliki satu atau lebih asam amino pembatas, namun kombinasi berbagai pangan nabati (misal nasi dengan tempe/kacang) saling melengkapi kebutuhan asam amino.", "Keduanya sama-sama baik dan dianjurkan untuk dikonsumsi seimbang setiap hari."]}, {"topik": "Fungsi Serat Pangan", "kk": ["serat", "fungsi serat", "manfaat serat", "kurang serat", "pencernaan", "susah bab", "sembelit"], "inti": ["Serat pangan tidak dapat dicerna oleh enzim pencernaan manusia, tetapi sangat penting untuk kesehatan saluran cerna.", "Fungsi utama serat: melancarkan buang air besar (mencegah sembelit), memberi rasa kenyang lebih lama, dan membantu menjaga keseimbangan mikrobiota usus.", "Serat juga membantu memperlambat penyerapan glukosa dan mengontrol kadar kolesterol darah.", "Sumber serat terbaik adalah sayuran, buah-buahan, kacang-kacangan, dan biji-bijian utuh (seperti oatmeal dan beras merah)."]}, {"topik": "Karbohidrat Sederhana vs Kompleks", "kk": ["karbohidrat sederhana", "karbohidrat kompleks", "beda karbohidrat", "jenis karbohidrat", "gula vs karbo", "karbo kompleks"], "inti": ["Karbohidrat sederhana memiliki struktur molekul pendek (1-2 unit gula), cepat diserap tubuh sehingga menaikkan gula darah lebih cepat (contoh: gula pasir, sirup, permen, minuman manis).", "Karbohidrat kompleks memiliki rantai molekul panjang dan umumnya mengandung serat, sehingga dicerna lebih lambat dan memberi energi stabil (contoh: nasi merah, jagung, ubi, oat, kentang rebus).", "Untuk aktivitas harian siswa, prioritaskan karbohidrat kompleks agar kenyang tahan lama dan konsentrasi belajar terjaga."]}, {"topik": "Lemak Jenuh vs Tak Jenuh", "kk": ["lemak jenuh", "lemak tak jenuh", "beda lemak", "saturated fat", "unsaturated fat", "kolesterol lemak"], "inti": ["Lemak jenuh umumnya berwujud padat pada suhu ruang dan banyak ditemukan pada daging berlemak, mentega, keju, santan kental, serta minyak kelapa sawit.", "Konsumsi lemak jenuh berlebih dapat meningkatkan kadar kolesterol LDL (kolesterol jahat), sehingga perlu dibatasi kurang dari 10% total energi harian.", "Lemak tak jenuh (MUFA dan PUFA) umumnya berwujud cair pada suhu ruang, bermanfaat untuk kesehatan jantung dan pembuluh darah.", "Sumber lemak tak jenuh sehat meliputi alpukat, minyak zaitun, kacang-kacangan, dan ikan kaya omega-3 (ikan kembung, salmon, sarden)."]}, {"topik": "Lemak Trans", "kk": ["lemak trans", "trans fat", "apa itu lemak trans", "bahaya lemak trans", "minyak trans"], "inti": ["Lemak trans adalah jenis asam lemak tak jenuh yang memiliki ikatan rangkap trans (bukan zat kimia tambahan yang dicampurkan).", "Lemak trans industri terbentuk melalui proses hidrogenasi parsial minyak nabati untuk membuat minyak lebih padat dan tahan lama (sering ada pada margarin padat, shortening, gorengan komersial berulang, biskuit).", "Lemak trans juga dapat ditemukan alami dalam jumlah kecil pada produk hewan ruminansia (sapi dan kambing).", "Dampak kesehatan: lemak trans meningkatkan kolesterol LDL dan menurunkan kolesterol HDL, sehingga meningkatkan risiko penyakit jantung dan harus dibatasi sekecil mungkin."]}, {"topik": "Vitamin Larut Air vs Larut Lemak", "kk": ["vitamin larut air", "vitamin larut lemak", "jenis vitamin", "vitamin c b", "vitamin adek"], "inti": ["Vitamin larut air terdiri dari Vitamin B kompleks dan Vitamin C. Vitamin ini tidak disimpan lama di dalam tubuh dan kelebihannya dikeluarkan lewat urine, sehingga perlu dikonsumsi teratur setiap hari.", "Vitamin larut lemak terdiri dari Vitamin A, D, E, dan K. Vitamin ini diserap bersama lemak makanan dan dapat disimpan di hati serta jaringan lemak tubuh.", "Karena vitamin larut lemak disimpan di tubuh, konsumsi suplemen berlebih jangka panjang berisiko menyebabkan penumpukan (hipervitaminosis)."]}, {"topik": "Zat Besi dan Anemia pada Remaja", "kk": ["zat besi", "anemia", "kurang darah", "pucat", "lemas", "anemia remaja", "anemia siswi", "fe"], "inti": ["Zat besi merupakan komponen utama hemoglobin dalam sel darah merah yang bertugas mengangkut oksigen ke seluruh tubuh dan otak.", "Kekurangan zat besi menyebabkan anemia defisiensi besi dengan gejala 5L: lesu, lelah, letih, lemah, lalai, serta sulit konsentrasi belajar.", "Remaja putri memiliki risiko anemia lebih tinggi karena mengalami menstruasi setiap bulan dan masa pertumbuhan cepat.", "Zat besi hewani (heme) dari hati ayam, daging merah, telur, dan ikan diserap lebih optimal dibanding zat besi nabati (non-heme) dari bayam, daun kelor, dan tempe.", "Konsumsi vitamin C (seperti jeruk, jambu biji) membantu meningkatkan penyerapan zat besi nabati."]}, {"topik": "Kalsium untuk Pertumbuhan Tulang", "kk": ["kalsium", "tulang", "tinggi badan", "gigi", "pertumbuhan tulang", "tulang kuat", "osteoporosis"], "inti": ["Kalsium adalah mineral utama pembentuk kepadatan tulang dan gigi, serta berperan dalam fungsi otot dan transmisi saraf.", "Masa remaja (SMP/SMA) adalah fase emas pembentukan puncak massa tulang (peak bone mass) yang menentukan kepadatan tulang seumur hidup.", "Sumber kalsium tinggi meliputi susu sapi, yoghurt, keju, ikan yang dimakan dengan tulangnya (seperti ikan teri dan sarden), tahu, tempe, serta sayuran hijau tertentu.", "Penyerapan kalsium didukung oleh kecukupan Vitamin D (didapat dari paparan sinar matahari pagi dan makanan seperti kuning telur serta ikan berlemak)."]}, {"topik": "Batasan Gula Tambahan", "kk": ["gula", "gula tambahan", "minuman manis", "kadar gula", "diabetes remaja", "manis berlebih"], "inti": ["Gula tambahan adalah gula yang ditambahkan ke makanan atau minuman selama pengolahan (seperti boba, teh kemasan manis, soda, sirup), berbeda dari gula alami pada buah utuh.", "Kementerian Kesehatan RI menganjurkan batas konsumsi gula maksimal 4 sendok makan (sekitar 50 gram) per orang per hari.", "Konsumsi gula berlebih dapat memicu lonjakan energi sesaat yang diikuti rasa lemas (sugar crash), karies gigi, kenaikan berat badan berlebih, dan risiko diabetes melitus tipe 2 sejak usia muda."]}, {"topik": "Air Putih dan Hidrasi", "kk": ["air putih", "hidrasi", "kurang minum", "dehidrasi", "minum air", "berapa gelas air"], "inti": ["Air menyusun sekitar 60-70% berat tubuh remaja dan berperan mengatur suhu tubuh, melarutkan zat gizi, serta membuang sisa metabolisme.", "Remaja dianjurkan minum air putih sekitar 8 gelas (kurang lebih 2 liter) per hari, dan lebih banyak jika beraktivitas fisik berat atau cuaca panas.", "Kurang minum (dehidrasi ringan) dapat menurunkan konsentrasi belajar, memicu sakit kepala, dan membuat tubuh cepat lelah.", "Air putih adalah pilihan hidrasi terbaik tanpa kalori tambahan dan tanpa gula."]}, {"topik": "Pentingnya Sarapan Sehat", "kk": ["sarapan", "sarapan pagi", "manfaat sarapan", "sarapan penting", "tidak sarapan", "sarapan siswa"], "inti": ["Sarapan membekali tubuh dan otak dengan energi setelah berpuasa selama tidur malam (sekitar 8-10 jam).", "Siswa yang rutin sarapan bergizi seimbang memiliki daya konsentrasi, memori, dan prestasi belajar yang lebih baik di sekolah dibanding yang melewatkan sarapan.", "Melewatkan sarapan sering memicu rasa lapar berlebih di siang hari sehingga mendorong konsumsi camilan manis atau gorengan tidak terkontrol.", "Sarapan ideal mengandung kombinasi karbohidrat kompleks, lauk berprotein (seperti telur atau tempe), dan sedikit serat dari sayur atau buah."]}, {"topik": "Pedoman Gizi Seimbang Isi Piringku", "kk": ["isi piringku", "piringku", "gizi seimbang", "porsi makan", "pola makan sehat", "tumpeng gizi"], "inti": ["Isi Piringku adalah panduan porsi makan sehat sekali makan dari Kementerian Kesehatan RI.", "Dalam satu piring makan: 2/3 dari setengah piring berupa makanan pokok (nasi, jagung, ubi), 1/3 dari setengah piring berupa lauk-pauk (ikan, ayam, telur, tempe, tahu).", "Setengah piring lainnya diisi oleh: 2/3 sayuran dan 1/3 buah-buahan.", "Panduan ini dilengkapi dengan mencuci tangan pakai sabun, minum air putih cukup, dan melakukan aktivitas fisik minimal 30 menit sehari."]}, {"topik": "Kebutuhan Gizi Berbeda Tiap Orang", "kk": ["kebutuhan tiap orang", "beda kebutuhan", "semua orang sama", "apakah cukup untuk semua", "kebutuhan personal"], "inti": ["Kebutuhan energi dan zat gizi setiap orang TIDAK sama, karena dipengaruhi oleh usia, jenis kelamin, berat badan, tinggi badan, dan tingkat aktivitas fisik harian.", "Standar AKG (Angka Kecukupan Gizi) adalah angka acuan rata-rata kecukupan gizi untuk kelompok populasi sehat, bukan vonis mutlak satu individu.", "Satu porsi menu yang cukup bagi satu orang belum tentu cukup atau justru berlebih bagi orang lain yang memiliki aktivitas fisik atau postur tubuh berbeda."]}, {"topik": "Fungsi Protein bagi Tubuh", "kk": ["fungsi protein", "manfaat protein", "kenapa butuh protein", "peran protein", "zat pembangun", "protein penting", "pentingnya protein", "apa itu protein", "kenapa protein penting"], "inti": ["Protein berfungsi utama sebagai zat pembangun: menyusun dan memperbaiki sel serta jaringan tubuh (otot, kulit, organ dalam, rambut).", "Protein merupakan bahan baku pembentukan enzim pencernaan, hormon pertumbuhan, dan antibodi sistem kekebalan tubuh.", "Satu gram protein menghasilkan energi sekitar 4 kkal, namun tubuh mengutamakannya untuk perbaikan jaringan daripada sumber energi utama.", "Pada masa pubertas dan pertumbuhan remaja, kebutuhan protein meningkat untuk mendukung pertambahan tinggi badan dan massa otot."]}, {"topik": "Fungsi Karbohidrat bagi Tubuh", "kk": ["fungsi karbohidrat", "manfaat karbohidrat", "kenapa butuh karbo", "peran karbohidrat", "sumber energi", "karbohidrat penting", "pentingnya karbohidrat", "apa itu karbohidrat", "kenapa karbohidrat penting"], "inti": ["Karbohidrat adalah sumber energi utama dan tercepat yang digunakan oleh sel tubuh, sistem saraf, dan sel darah merah.", "Di dalam tubuh, karbohidrat dipecah menjadi glukosa yang menjadi bahan bakar utama otak untuk berpikir dan berkonsentrasi saat belajar.", "Satu gram karbohidrat menghasilkan energi sekitar 4 kkal.", "Kelebihan karbohidrat yang tidak digunakan akan disimpan sebagai glikogen di hati dan otot, atau diubah menjadi lemak tubuh."]}, {"topik": "Fungsi Lemak bagi Tubuh", "kk": ["fungsi lemak", "manfaat lemak", "kenapa butuh lemak", "peran lemak bagi tubuh", "lemak untuk apa", "lemak penting", "pentingnya lemak", "apa itu lemak", "kenapa lemak penting"], "inti": ["Lemak berfungsi sebagai cadangan energi jangka panjang dengan kepadatan energi tertinggi, yaitu menghasilkan 9 kkal per gram.", "Lemak melindungi organ-organ vital tubuh dari benturan fisik dan berfungsi sebagai isolator suhu untuk menjaga kehangatan tubuh.", "Lemak merupakan pelarut wajib bagi vitamin larut lemak (Vitamin A, D, E, dan K) agar dapat diserap dan dimanfaatkan tubuh.", "Lemak juga merupakan komponen utama pembentuk membran sel dan bahan baku hormon tertentu."]}, {"topik": "Rasa Manis pada Buah vs Kepadatan Kalori", "kk": ["buah manis", "rasa manis buah", "apakah buah manis berkalori tinggi", "kalori buah manis", "gula buah"], "inti": ["Rasa manis alami pada buah berasal dari gula buah (fruktosa, glukosa, dan sukrosa), namun rasa manis tidak selalu berarti buah tersebut berkalori tinggi.", "Kalori buah per 100 gram sangat dipengaruhi oleh kadar air: buah dengan kadar air tinggi (>85%) seperti semangka dan melon terasa manis segar tetapi kalorinya relatif rendah (~30-34 kkal/100g).", "Buah yang lebih padat energi atau mengandung lemak sehat alami memiliki kalori lebih tinggi, misalnya pisang (~89 kkal/100g) dan alpukat (~160 kkal/100g).", "Buah utuh juga mengandung serat, vitamin, dan antioksidan yang baik sehingga aman dikonsumsi sebagai bagian dari pola makan seimbang."]}, {"topik": "Natrium dan Garam Berlebih", "kk": ["garam", "natrium", "sodium", "asin", "garam berlebih", "hipertensi remaja", "makanan asin"], "inti": ["Natrium diperlukan tubuh dalam jumlah cukup untuk menjaga keseimbangan cairan tubuh dan fungsi hantaran saraf.", "Kementerian Kesehatan RI menganjurkan batas konsumsi natrium maksimal 2.000 mg (setara 1 sendok teh garam dapur atau sekitar 5 gram garam) per orang per hari.", "Konsumsi natrium berlebih sering berasal dari makanan olahan kemasan, mi instan, keripik asin, saus, dan makanan cepat saji.", "Kebiasaan konsumsi garam berlebih sejak usia remaja dapat meningkatkan risiko tekanan darah tinggi (hipertensi) dan gangguan ginjal di masa dewasa."]}, {"topik": "Makanan Ultra-Proses dan Cepat Saji", "kk": ["ultra proses", "junk food", "fast food", "makanan cepat saji", "makanan kemasan", "gorengan"], "inti": ["Makanan ultra-proses (ultra-processed food) umumnya tinggi gula tambahan, lemak jenuh, dan garam, namun rendah serat, protein berkualitas, dan mikronutrien.", "Sering mengonsumsi makanan cepat saji dan gorengan berulang dapat menyebabkan asupan kalori berlebih tanpa mencukupi kebutuhan zat gizi mikro siswa.", "Pola makan sebaiknya mengutamakan pangan segar utuh (whole foods) yang diolah secara higienis dengan metode rebus, kukus, tumis, atau panggang."]}, {"topik": "Kebutuhan Gizi dan Olahraga Remaja", "kk": ["olahraga", "latihan basket", "futsal", "aktivitas fisik", "atlet pelajar", "kalori olahraga", "ekskul"], "inti": ["Remaja yang aktif berolahraga intensif (seperti futsal, basket, renang, atau bela diri) membutuhkan tambahan energi dan cairan lebih banyak dibanding remaja dengan aktivitas santai.", "Karbohidrat kompleks dibutuhkan sebelum latihan sebagai sumber glikogen otot, sedangkan protein dibutuhkan pasca-latihan untuk perbaikan serat otot.", "Hidrasi sebelum, saat, dan sesudah berolahraga sangat penting untuk mencegah kram dan dehidrasi.", "Jangan mengganti makanan pokok bergizi dengan suplemen pembentuk otot instan tanpa pengawasan tenaga kesehatan."]}, {"topik": "Vitamin C dan Daya Tahan Tubuh", "kk": ["vitamin c", "daya tahan tubuh", "imun", "kekebalan", "sariawan", "antioksidan"], "inti": ["Vitamin C berfungsi sebagai antioksidan yang melindungi sel tubuh dari kerusakan akibat radikal bebas dan mendukung fungsi sel darah putih dalam melawan infeksi.", "Vitamin C juga berperan penting dalam pembentukan kolagen untuk penyembuhan luka dan meningkatkan penyerapan zat besi dari makanan nabati.", "Sumber vitamin C tinggi tidak hanya jeruk, tetapi juga jambu biji, pepaya, stroberi, mangga, tomat, dan brokoli.", "Vitamin C mudah rusak oleh panas tinggi saat memasak, sehingga buah segar adalah sumber yang sangat efektif."]}, {"topik": "Vitamin A dan Kesehatan Mata", "kk": ["vitamin a", "kesehatan mata", "mata", "rabun senja", "retinol", "wortel"], "inti": ["Vitamin A esensial untuk fungsi penglihatan normal (terutama adaptasi cahaya redup), pertumbuhan sel, dan pemeliharaan integritas jaringan epitel (kulit dan selaput lendir).", "Sumber hewani mengandung bentuk aktif (retinol), contohnya hati ayam, kuning telur, minyak ikan, dan susu.", "Sumber nabati mengandung provitamin A (karotenoid/beta-karoten) yang diubah tubuh menjadi vitamin A, contohnya wortel, ubi jalar oranye, bayam, labu kuning, dan pepaya."]}, {"topik": "Alergi Makanan dan Intoleransi", "kk": ["alergi", "alergi makanan", "pantangan makanan", "intoleransi laktosa", "reaksi alergi"], "inti": ["Alergi makanan adalah respons sistem kekebalan tubuh terhadap protein makanan tertentu (alergen umum: udang, kepiting, ikan, kacang tanah, telur, susu sapi, kedelai, gandum).", "Reaksi alergi dapat berupa gatal-gatal, biduran, bengkak bibir/wajah, mual, hingga sesak napas.", "Pengelolaan utama alergi makanan adalah menghindari makanan penyebab alergi secara total dan mencari bahan pangan alternatif dengan nilai gizi setara.", "Contoh: jika alergi telur atau susu sapi, kebutuhan protein dapat dipenuhi dari daging ayam, ikan segar, tahu, tempe, dan kacang-kacangan yang aman bagi individu tersebut."]}, {"topik": "Gizi untuk Remaja SMP vs SMA", "kk": ["gizi smp vs sma", "beda gizi smp dan sma", "kebutuhan gizi smp", "kebutuhan gizi sma", "perbedaan gizi smp", "perbedaan smp dan sma", "gizi anak smp vs sma"], "inti": ["Siswa usia SMP (umumnya kelompok 13-15 tahun) sedang mengalami lonjakan pertumbuhan pubertas awal (growth spurt), sehingga sangat memerlukan protein, zat besi, kalsium, dan seng.", "Siswa usia SMA (umumnya kelompok 16-18 tahun) membutuhkan energi harian acuan yang sedikit lebih tinggi karena massa otot dan ukuran tubuh yang mendekati dewasa.", "Prinsip gizi seimbang keduanya tetap sama: memenuhi proporsi karbohidrat kompleks, lauk berprotein hewani dan nabati, aneka sayur, buah, serta minum air putih cukup.", "Pilihan pangan terbaik disesuaikan dengan aktivitas aktual dan ketersediaan makanan lokal bergizi."]}, {"topik": "Berat Badan Sehat dan IMT Remaja", "kk": ["berat badan ideal", "imt", "kurus", "gemuk", "diet remaja", "obesitas", "menurunkan berat badan"], "inti": ["Status gizi remaja dinilai menggunakan Indeks Massa Tubuh menurut Umur (IMT/U) dengan grafik pertumbuhan standar Kemenkes/WHO.", "Remaja yang sedang dalam masa pertumbuhan TIDAK dianjurkan melakukan diet ekstrem atau memangkas makan secara drastis tanpa bimbingan ahli gizi.", "Untuk menjaga berat badan sehat: batasi konsumsi minuman manis dan camilan ultra-proses, perbanyak konsumsi sayur dan buah, serta aktif berolahraga minimal 60 menit per hari."]}, {"topik": "Sarapan Telur dan Manfaatnya", "kk": ["telur rebus", "telur sarapan", "manfaat telur", "protein telur", "kuning telur"], "inti": ["Satu butir telur ayam ukuran sedang (~55 gram) mengandung sekitar 6,5-7 gram protein bernilai biologi tinggi dengan asam amino esensial lengkap.", "Protein pada telur membantu memberikan rasa kenyang lebih lama sehingga menstabilkan nafsu makan dan menjaga fokus belajar di pagi hari.", "Kuning telur juga mengandung zat gizi penting seperti kolin (baik untuk fungsi saraf dan memori), vitamin A, vitamin D, dan zat besi.", "Mengolah telur dengan cara direbus atau diceplok/didadar dengan sedikit minyak lebih sehat dibanding digoreng rendam minyak (deep frying)."]}, {"topik": "Evaluasi Kontradiksi Perhitungan", "kk": ["bertentangan", "kontradiksi", "salah hitung", "jawabanmu keliru", "tadi kamu bilang", "cek lagi"], "inti": ["Sampaikan permohonan maaf atas kekeliruan perhitungan dengan ramah dan jujur.", "Lakukan evaluasi ulang dan berikan koreksi yang jelas agar kesimpulan konsisten dengan hasil perhitungan numerik dari database.", "Jelaskan bahwa sistem memprioritaskan data perhitungan eksak dan mengoreksi inkonsistensi yang ditemukan."]}, {"topik": "Vitamin B dan Energi", "kk": ["vitamin b", "vitamin b1", "vitamin b12", "b12", "b1", "apa itu vitamin b", "vitamin b penting", "fungsi vitamin b", "manfaat vitamin b", "folat", "asam folat"], "inti": ["Vitamin B (misalnya B1, B2, B3, dan B6) membantu tubuh mengubah karbohidrat, lemak, dan protein menjadi energi, sedangkan B12 dan folat dibutuhkan untuk pembentukan sel darah merah.", "Sumbernya antara lain beras dan serealia, kacang-kacangan, tempe, telur, ikan, daging, susu, dan sayuran hijau; vitamin B12 hanya ada di pangan hewani.", "Menurut AKG 2019, anak usia 13-18 tahun membutuhkan vitamin B12 sekitar 4,0 mcg dan folat 400 mcg per hari. Zizi belum menghitung vitamin B pada total makananmu."]}, {"topik": "Vitamin D dan Tulang", "kk": ["vitamin d", "vit d", "apa itu vitamin d", "vitamin d penting", "fungsi vitamin d", "manfaat vitamin d", "sinar matahari"], "inti": ["Vitamin D membantu tubuh menyerap kalsium sehingga penting untuk tulang dan gigi yang sedang tumbuh.", "Tubuh membentuknya saat kulit terkena sinar matahari pagi; dari makanan, sumbernya antara lain ikan berlemak seperti tongkol dan kembung, kuning telur, dan susu yang difortifikasi.", "Menurut AKG 2019, kebutuhan vitamin D anak dan remaja sekitar 15 mcg per hari. Zizi belum menghitung vitamin D pada total makananmu."]}, {"topik": "Zink (Seng) dan Daya Tahan", "kk": ["zink", "seng", "zinc", "apa itu zink", "zink penting", "fungsi zink", "manfaat zink"], "inti": ["Zink (seng) berperan dalam pertumbuhan, penyembuhan luka, dan daya tahan tubuh.", "Sumbernya antara lain daging, ikan, telur, kacang-kacangan, dan biji-bijian.", "Menurut AKG 2019, kebutuhan zink usia 13-15 tahun sekitar 11 mg untuk laki-laki dan 9 mg untuk perempuan per hari. Zizi belum menghitung zink pada total makananmu."]}, {"topik": "Yodium dan Gondok", "kk": ["yodium", "iodium", "gondok", "apa itu yodium", "yodium penting", "fungsi yodium", "manfaat yodium", "garam beryodium"], "inti": ["Yodium dibutuhkan tubuh untuk membuat hormon tiroid yang mengatur pertumbuhan dan perkembangan, termasuk perkembangan otak; kekurangannya dapat menyebabkan gondok.", "Sumbernya antara lain garam beryodium, ikan laut, dan makanan laut; tetap pakai garam secukupnya karena natrium berlebih tidak baik.", "Menurut AKG 2019, kebutuhan yodium sekitar 120 mcg per hari untuk usia 4-12 tahun dan 150 mcg untuk usia 13 tahun ke atas. Zizi belum menghitung yodium pada total makananmu."]}, {"topik": "Kolesterol dan Makanan", "kk": ["kolesterol", "hdl", "ldl", "apa itu kolesterol", "kolesterol bahaya", "kolesterol tinggi", "telur kolesterol"], "inti": ["Kolesterol adalah zat berlemak yang dibuat sendiri oleh hati dan juga ada pada makanan hewani seperti kuning telur, jeroan, dan daging berlemak.", "Pada kebanyakan orang sehat, kolesterol darah lebih dipengaruhi oleh banyaknya lemak jenuh dan lemak trans (gorengan, makanan cepat saji, santan kental) daripada oleh kolesterol dari makanan; serat dari sayur, buah, dan kacang-kacangan membantu menjaganya.", "Kalau ada riwayat kolesterol tinggi di keluarga atau hasil pemeriksaan yang tinggi, tanyakan ke dokter atau tenaga gizi; Zizi tidak menghitung kolesterol."]}, {"topik": "Vitamin E dan Antioksidan", "kk": ["vitamin e", "vit e", "apa itu vitamin e", "vitamin e penting", "fungsi vitamin e", "manfaat vitamin e"], "inti": ["Vitamin E berfungsi sebagai antioksidan yang membantu melindungi sel tubuh dari kerusakan.", "Sumbernya antara lain minyak nabati, kacang-kacangan, biji-bijian, dan sayuran hijau.", "Tabel AKG 2019 mencantumkan kebutuhan vitamin E sekitar 15 per hari untuk usia 13-18 tahun (tertulis dalam satuan mcg pada tabel). Zizi belum menghitung vitamin E pada total makananmu."]}, {"topik": "Vitamin K dan Pembekuan Darah", "kk": ["vitamin k", "vit k", "apa itu vitamin k", "vitamin k penting", "fungsi vitamin k", "manfaat vitamin k"], "inti": ["Vitamin K dibutuhkan untuk proses pembekuan darah dan membantu menjaga kesehatan tulang.", "Sumbernya antara lain sayuran hijau seperti bayam dan sawi, kedelai, dan minyak nabati.", "Menurut AKG 2019, kebutuhan vitamin K usia 13-18 tahun sekitar 55 mcg per hari. Zizi belum menghitung vitamin K pada total makananmu."]}, {"topik": "Magnesium dan Otot", "kk": ["magnesium", "apa itu magnesium", "magnesium penting", "fungsi magnesium", "manfaat magnesium"], "inti": ["Magnesium membantu fungsi otot dan saraf, pembentukan energi, dan menjaga kekuatan tulang.", "Sumbernya antara lain kacang-kacangan, biji-bijian, tempe, dan sayuran hijau.", "Menurut AKG 2019, kebutuhan magnesium usia 13-15 tahun sekitar 220-225 mg per hari dan usia 16-18 tahun sekitar 230-270 mg. Zizi belum menghitung magnesium pada total makananmu."]}, {"topik": "Kalium dan Cairan Tubuh", "kk": ["kalium", "potasium", "apa itu kalium", "kalium penting", "fungsi kalium", "manfaat kalium"], "inti": ["Kalium membantu menjaga keseimbangan cairan tubuh serta kerja otot dan saraf, dan bersama natrium berperan menjaga tekanan darah.", "Sumbernya antara lain buah dan sayur seperti pisang, jeruk, bayam, dan kentang, serta kacang-kacangan.", "Menurut AKG 2019, kebutuhan kalium usia 13-15 tahun sekitar 4800 mg per hari dan usia 16-18 tahun sekitar 5000-5300 mg. Zizi belum menghitung kalium pada total makananmu."]}, {"topik": "Vitamin dan Mineral: Gambaran Umum", "kk": ["apa itu vitamin", "apa itu mineral", "vitamin apa saja", "mineral apa saja", "vitamin dan mineral", "jenis vitamin", "jenis mineral", "macam vitamin", "macam mineral", "vitamin", "mineral"], "inti": ["Vitamin dan mineral disebut zat gizi mikro: dibutuhkan dalam jumlah sedikit, tetapi penting untuk pertumbuhan, daya tahan, dan fungsi tubuh.", "Vitamin ada yang larut air (B dan C) dan ada yang larut lemak (A, D, E, dan K); mineral antara lain kalsium, zat besi, zink, yodium, magnesium, dan kalium.", "Kamu bisa menanyakannya satu per satu, misalnya \"vitamin c itu apa\" atau \"zat besi penting ga\". Zizi hanya menghitung vitamin A, zat besi, dan kalsium dari makananmu."], "umum": true}]};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- data & rumus (sama dengan app/gizi.py) ---------- */
+const F = Object.fromEntries(DATA.foods.map(f => [f.k, f]));
+const ZAT = [['energi_kal','Energi','kkal'],['protein_g','Protein','g'],['lemak_g','Lemak','g'],['kh_g','Karbohidrat','g'],
+             ['serat_g','Serat','g'],['besi_mg','Zat besi','mg'],['kalsium_mg','Kalsium','mg'],['vit_a','Vitamin A','mcg']];
+const NAMA_Z = Object.fromEntries(ZAT.map(z => [z[0], z[1]]));
+const NT = {HR002:'Telur ayam ras, segar',AP001:'Nasi',FP024:'Ayam goreng kalasan, paha',CP076:'Tempe kedelai murni, goreng',DP002:'Bayam, rebus',JR006:'Susu sapi, segar'};
+const nm = k => NT[k] || F[k].n;
+const r1 = (x, d=1) => { const m = 10 ** d; return Math.round(x * m) / m; };
+const kelompokUsia = u => { for (const [mx, n] of [[3,'1-3'],[6,'4-6'],[9,'7-9'],[12,'10-12'],[15,'13-15'],[18,'16-18'],[29,'19-29'],[49,'30-49'],[64,'50-64'],[80,'65-80']]) if (u <= mx) return n; return '80+'; };
+const EER = {L: [19.12, 3.68, 8.62, 20.28], P: [-297.54, -22.25, 12.77, 14.73]};
+const eer = (bb, tb, u, g) => { const L = g === 'Laki-laki', c = EER[L ? 'L' : 'P'], tambah = u < 9 ? 15 : u < 14 ? (L ? 25 : 30) : 20; return c[0] + c[1] * u + c[2] * tb + c[3] * bb + tambah; };
+function akgFor(u, g, bb, tb) {
+  const a = DATA.akg.find(x => x.kelompok === kelompokUsia(u) && x.gender === g); if (!a || !(bb && tb)) return a;
+  const fe = eer(bb, tb, u, g) / eer(a.bb, a.tb, u, g), fp = bb / a.bb, o = {...a};
+  for (const k of ['energi_kal', 'lemak_g', 'kh_g', 'serat_g']) o[k] = r1(a[k] * fe, 1);
+  o.protein_g = r1(a.protein_g * fp, 1); return Object.assign(o, {disesuaikan: true, fe, fp, bbIn: bb, tbIn: tb});
+}
+const gizi = (k, g) => Object.fromEntries(ZAT.map(z => [z[0], F[k].v[z[0]] * g / 100]));
+const jumlah = list => { const t = Object.fromEntries(ZAT.map(z => [z[0], 0])); for (const m of list) { const x = gizi(m.k, m.g); for (const z in t) t[z] += x[z]; } return t; };
+const statusDari = p => p < 80 ? 'belum terpenuhi' : p <= 120 ? 'terpenuhi' : 'melebihi';
+const round5 = x => Math.round(x / 5) * 5;
+const acak = a => a[Math.floor(Math.random() * a.length)];
+const acakan = a => [...a].sort(() => Math.random() - .5);
+
+/* ---------- alias & parsing (versi ringkas dari app/nlu.py) ---------- */
+const ALIAS = {};
+for (const f of DATA.foods) { ALIAS[f.n.toLowerCase()] = f.k; ALIAS[f.n.toLowerCase().split(',')[0]] = ALIAS[f.n.toLowerCase().split(',')[0]] || f.k; }
+Object.assign(ALIAS, {'nasi putih':'AP001','nasi':'AP001','telur':'HR002','telur ayam':'HR002','ayam goreng':'FP024','ayam':'FP024','tempe':'CP076','tahu':'CP062',
+  'bayam':'DP002','sayur bayam':'DP002','sawi':'DR141','wortel':'DP020','kecap':'NP005','bawang putih':'NR008','cabai rawit':'NR015','cabe rawit':'NR015',
+  'air kelapa muda':'QR001','kelapa muda':'QR001','air kelapa':'QR001','mie bakso':'AP086','roti tawar':'AP024','roti':'AP024','susu':'JR006','pisang':'ER074',
+  'apel':'ER004','jeruk':'ER039','semangka':'ER105','melon':'ER067','mangga':'ER058','jambu':'ER031','singkong':'BP008','jagung':'AP010','kentang':'BR013','ikan teri':'GR068','ikan':'GR070'});
+const ALIAS_LIST = Object.keys(ALIAS).sort((a, b) => b.length - a.length);
+const BELUM = [
+  {re:/nasi gor|nasgor/, n:'nasi goreng'}, {re:/teh manis|es teh/, n:'teh manis'}, {re:/bakso/, n:'bakso', s:'mie bakso'},
+  {re:/sushi/, n:'sushi'}, {re:/pizza/, n:'pizza'}, {re:/mie instan|mi instan|indomie/, n:'mie instan', s:'mi basah, mie ayam'}, {re:/soto/, n:'soto', s:'soto madura, soto padang'}
+];
+const FILLER = /\b(tadi|pagi|siang|malam|sore|aku|saya|gue|gw|makan|minum|sarapan|abis|habis|barusan|semalam|kemarin|ya|dong|nih|sih|tambah|cek|gizi|hitung|tolong|dengan)\b/g;
+const lev = (a, b) => { const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; };
+const ANGKA = {setengah:.5, satu:1, dua:2, tiga:3, empat:4, lima:5, enam:6};
+
+function cocok(rest) {
+  for (const b of BELUM) if (b.re.test(rest)) return {tanya: b.n, saran: b.s};
+  let kode = null;
+  for (const a of ALIAS_LIST) if (new RegExp('\\b' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(rest)) { kode = ALIAS[a]; break; }
+  if (!kode && rest.length >= 6) for (const a of ALIAS_LIST) if (a.length >= 6 && lev(rest, a) <= 2) { kode = ALIAS[a]; break; }
+  if (!kode) return {tanya: rest};
+  // kata "goreng" (termasuk salah ketik) tidak boleh diam-diam dipasangkan ke bahan yang tidak digoreng
+  const adaGoreng = rest.split(' ').some(w => w.length >= 4 && lev(w, 'goreng') <= 2);
+  if (adaGoreng && !/goreng/.test(F[kode].n.toLowerCase())) return {tanya: rest};
+  return {kode};
+}
+function urai(pesan) {
+  const hasil = [];
+  const p = pesan.toLowerCase().replace(/\bse(piring|mangkok|gelas|potong|buah|butir)\b/g, '1 $1');
+  for (let seg of p.split(/\s*(?:,|;|\+|\bdan\b|\bsama\b|\blalu\b|\bterus\b|\bplus\b)\s*/)) {
+    const m = seg.match(/(\d+(?:[.,]\d+)?|setengah|satu|dua|tiga|empat|lima|enam)\s*(sendok makan|piring|mangkok|gelas|potong|buah|butir|gram|gr|ml|bungkus|porsi|sdm|g)?\b/);
+    let qty = null, sat = null;
+    if (m) { qty = ANGKA[m[1]] ?? parseFloat(m[1].replace(',', '.')); sat = m[2] || null; seg = seg.replace(m[0], ' '); }
+    const rest = seg.replace(FILLER, ' ').replace(/\s+/g, ' ').trim();
+    if (!rest) continue;
+    hasil.push({teks: rest, qty, sat, ...cocok(rest)});
+  }
+  return hasil;
+}
+function gramDari(it) {
+  const f = F[it.kode];
+  if (it.qty === null) return {g: f.g, asumsi: true};
+  if (['gram','gr','g','ml'].includes(it.sat)) return {g: it.qty, asumsi: false};
+  if (it.sat === 'piring') return {g: it.qty * (f.r === 'karbohidrat' ? 150 : f.g), asumsi: false};
+  if (it.sat === 'gelas') return {g: it.qty * 200, asumsi: false};
+  if (it.sat === 'mangkok') return {g: it.qty * 200, asumsi: false};
+  if (['sendok makan','sdm'].includes(it.sat)) return {g: it.qty * 10, asumsi: false};
+  return {g: it.qty * f.g, asumsi: false};
+}
+
+/* ---------- state demo ---------- */
+let S = {makanan: [], hindari: [], menu: null, versi: 0};
+const POLA = {pagi_siang:[0,0,1], siang_malam:[0,1,1], seharian:[0,0,0], terpisah:[0,1,2]};
+const WAKTU = ['Sarapan', 'Makan siang', 'Makan malam'];
+const patokan = (u, g) => { const {bb, tb} = ctx(), a = akgFor(u, g, bb, tb);
+  let t = `Patokan: AKG harian Permenkes No. 28 Tahun 2019, ${g.toLowerCase()} usia ${kelompokUsia(u)} tahun (kamu: ${u} tahun). Data makanan: TKPI 2020.`;
+  if (a.disesuaikan) { t += ` Kebutuhan energi dan protein disesuaikan dengan berat ${bb} kg dan tinggi ${tb} cm (acuan kelompokmu: ${a.bb} kg, ${a.tb} cm): energi ${Math.round(a.energi_kal)} kkal, protein ${Math.round(a.protein_g)} g per hari. Zat besi, kalsium, dan vitamin A tidak disesuaikan.`;
+    if (a.fe < .8 || a.fe > 1.25) t += ' Ukuran tubuhmu cukup jauh dari acuan kelompok umurnya, jadi anggap ini perkiraan kasar dan tanyakan ke tenaga gizi.'; }
+  return t; };
+const DISK = 'Ini panduan gizi umum, bukan diagnosis; untuk kondisi medis atau alergi, tanya tenaga gizi atau dokter.';
+
+const TEKS_KEMAMPUAN = `Aku Zizi, asisten gizi untuk siswa TK sampai SMA (umur 4-18 tahun). Yang bisa aku lakukan:
+1. Menghitung gizi makanan yang kamu ceritakan (energi, protein, lemak, karbohidrat, serat, zat besi, kalsium, vitamin A).
+2. Membandingkannya dengan kebutuhan harianmu menurut umur dan jenis kelamin (AKG), lalu bilang mana yang belum terpenuhi dan makanan apa yang bisa ditambah.
+3. Menyusun usulan menu satu hari dan menggantinya per makanan atau per waktu makan.
+4. Menyesuaikan menu dengan alergi atau makanan yang tidak kamu suka.
+5. Menjawab pertanyaan gizi dasar, misalnya tentang serat, zat besi, kalsium, sarapan, air putih, dan gula.
+
+Yang belum bisa: makanan yang tidak ada di data TKPI (aku bilang belum ada datanya), menu lebih dari satu hari, diagnosis atau saran medis, dan pertanyaan di luar gizi.
+Ketik "cara pakai" untuk panduan dan contoh kalimat.`;
+const TEKS_CARA = `Cara pakai Cek Gizi:
+1. Isi umur (4 sampai 18 tahun) dan jenis kelamin di kolom profil. Berat dan tinggi badan boleh diisi (opsional) supaya kebutuhan energi dan proteinmu disesuaikan dengan ukuran tubuh. Dari situ aku menentukan kebutuhan gizi hariannya (AKG Permenkes 28/2019).
+2. Pilih salah satu:
+A. Cek makananmu. Ceritakan yang kamu makan, contoh:
+   - "tadi pagi aku makan nasi putih sama telur"
+   - "makan siang 2 piring nasi, 1 potong ayam goreng, dan sayur bayam"
+   - "aku minum 2 gelas susu"
+B. Minta usulan menu: "buatkan menu untuk hari ini". Klik Ganti pada satu makanan (hanya waktu makan itu yang berubah) atau Ganti menu untuk seluruh waktu makan.
+C. Cari pengganti: "gantinya tempe apa?" atau "gantinya nasi tim di makan siang apa?".
+D. Alergi atau tidak suka: "aku alergi telur, buatkan menu".
+3. Klik Mulai hari baru untuk mengosongkan catatan hari ini dan pantanganmu.
+
+Aku menjawab berdasarkan apa? Angka gizi dari TKPI 2020 (Kemenkes), kebutuhan harian dari AKG Permenkes 28/2019, dengan rumus: gizi = kandungan per 100 g / 100 x berat yang dimakan. Kalau makanannya tidak ada di TKPI (misalnya nasi goreng atau teh manis), aku bilang belum ada datanya dan tidak menebak.`;
+const TEKS_UMUM = 'Aku bisa (1) menghitung gizi dari makanan yang kamu ceritakan, misalnya "tadi aku makan 1 piring nasi dan 1 butir telur", dan (2) menyusun usulan menu sehat. Ketik "cara pakai" untuk panduan dan contoh kalimat. Untuk pertanyaan di luar gizi aku tidak bisa membantu.';
+
+function pengetahuan(p) {
+  const kata = new Set(p.toLowerCase().match(/[a-z0-9]+/g) || []), b = [[null, 0], [null, 0]];
+  for (const t of DATA.peng) { const u = t.umum ? 1 : 0; for (const k of t.kk) { const tk = k.toLowerCase().match(/[a-z0-9]+/g) || []; if (tk.length && tk.every(w => kata.has(w)) && tk.length > b[u][1]) b[u] = [t, tk.length]; } }
+  const best = b[0][0] || b[1][0];
+  return best ? best.topik + ': ' + best.inti.slice(0, 3).join(' ') : null;
+}
+const BELUM_ADA = 'Maaf, aku belum punya penjelasan untuk itu. Aku hanya membahas gizi. Yang bisa kamu tanyakan: protein, karbohidrat, lemak, serat; vitamin A, B, C, D, E, dan K; zat besi, kalsium, zink, yodium, magnesium, dan kalium; serta sarapan, air putih, gula, garam, kolesterol, dan Isi Piringku. Contoh: "zat besi penting ga".';
+
+/* ---------- menu demo ---------- */
+const dihindari = f => S.hindari.some(h => f.n.toLowerCase().includes(h) || (h === 'susu' && f.k === 'JR006'));
+const calon = r => DATA.foods.filter(f => f.r === r && !dihindari(f));
+function susunWaktu(akg, pakaiSusu, pakai) {
+  const pilih = r => { const c = calon(r); return acak(c.filter(f => !pakai.has(f.k)).length ? c.filter(f => !pakai.has(f.k)) : c); };
+  const lain = ['lauk_hewani', 'lauk_nabati', 'sayur', 'buah'].map(pilih).filter(Boolean);
+  const items = lain.map(f => ({k: f.k, g: f.g}));
+  if (pakaiSusu && calon('susu').length) items.push({k: 'JR006', g: 200});
+  const eLain = jumlah(items).energi_kal, karbo = pilih('karbohidrat');
+  if (karbo) { const g = Math.min(300, Math.max(100, round5((akg.energi_kal / 3 - eLain) / (karbo.v.energi_kal / 100)))); items.unshift({k: karbo.k, g}); }
+  items.forEach(i => pakai.add(i.k));
+  return items;
+}
+function susunMenu(akg) {
+  const nama = acak(Object.keys(POLA).slice(0, 3)), pola = POLA[nama], pakai = new Set(), set = {};
+  const meals = pola.map((idx, i) => { if (!set[idx]) set[idx] = susunWaktu(akg, i === 0, pakai); return {waktu: WAKTU[i], items: set[idx].map(x => ({...x}))}; });
+  if (pola[1] === pola[0] || pola[2] === pola[1]) { /* masakan kembar: susu hanya di sarapan */ meals.forEach((m, i) => { if (i > 0) m.items = m.items.filter(x => x.k !== 'JR006'); }); }
+  return {nama, meals};
+}
+const totalMenu = menu => jumlah(menu.meals.flatMap(m => m.items));
+function kartuDari(akg, u, g) {
+  const m = S.menu, pola = POLA[m.nama], tot = totalMenu(m), pe = tot.energi_kal / akg.energi_kal * 100, pp = tot.protein_g / akg.protein_g * 100;
+  const waktu = m.meals.map((w, i) => ({indeks: i, waktu: w.waktu, tombol: 'Ganti menu ' + w.waktu.toLowerCase(), grupKe: pola[i],
+    makanan: w.items.map(x => ({kode: x.k, nama: F[x.k].n, gram: x.g}))}));
+  const pesanPola = {pagi_siang:'Sarapan dan makan siang memakai masakan yang sama, jadi cukup masak sekali untuk keduanya.', siang_malam:'Makan siang dan makan malam memakai masakan yang sama, jadi cukup masak sekali untuk keduanya.',
+    seharian:'Menu hari ini sama dari pagi sampai malam, jadi cukup masak sekali untuk seharian.', terpisah:'Sebagian makanan sudah kamu ganti, jadi tiap waktu makan bisa berbeda.'}[m.nama];
+  const ket = [pesanPola, `Perkiraan sehari: ${Math.round(tot.energi_kal)} kkal (${Math.round(pe)}% kebutuhan energi), protein ${r1(tot.protein_g)} g (${Math.round(pp)}%).`, 'Ini usulan awal; sesuaikan dengan bahan yang tersedia dan arahan ahli gizi.'];
+  if (S.hindari.length) ket.push(`Tidak dipakai: ${S.hindari.join(', ')}. Klik "Mulai hari baru" untuk menghapusnya.`);
+  ket.push(patokan(u, g));
+  return {versi: String(S.versi), waktu, keterangan: ket, _ringkas: {pe, pp}};
+}
+function opsiDemo(akg, indeks, kode) {
+  const m = S.menu, f = F[kode], meal = m.meals[indeks];
+  const pak = new Set(m.meals.flatMap(x => x.items.map(i => i.k)));
+  const cs = acakan(calon(f.r).filter(c => !pak.has(c.k))).slice(0, 3);
+  const item = meal.items.find(i => i.k === kode), eLama = gizi(kode, item.g).energi_kal;
+  return cs.map(c => { const g = Math.min(400, Math.max(20, round5(eLama / (c.v.energi_kal / 100) || c.g)));
+    const baru = JSON.parse(JSON.stringify(m)); const it = baru.meals[indeks].items.find(i => i.k === kode); it.k = c.k; it.g = g;
+    const t = totalMenu(baru); return {kode: c.k, gram: g, teks: `${c.n} ${g} g · sehari ${Math.round(t.energi_kal)} kkal (${Math.round(t.energi_kal / akg.energi_kal * 100)}%), protein ${Math.round(t.protein_g / akg.protein_g * 100)}%`}; });
+}
+
+/* ---------- API demo ---------- */
+const demoApi = {
+  async chat(pesan, usia, gender) { await sleep(650 + Math.random() * 500); return proses(pesan, usia, gender); },
+  async opsi(versi, indeks, kode) { const u = ctx(); const akg = akgFor(u.usia, u.gender, u.bb, u.tb); const m = S.menu; if (!m || String(S.versi) !== String(versi)) return {error: 'Menu ini sudah tidak aktif. Minta menu baru ya.'};
+    const pilihan = opsiDemo(akg, indeks, kode); S._opsi = pilihan; return {judul: `Pengganti ${F[kode].n} untuk ${WAKTU[indeks].toLowerCase()}:`, pilihan: pilihan.map(p => ({kode: p.kode, teks: p.teks}))}; },
+  async terapkan(versi, indeks, kode, pengganti) { const u = ctx(); const akg = akgFor(u.usia, u.gender, u.bb, u.tb); if (String(S.versi) !== String(versi)) return {error: 'Menu ini sudah tidak aktif. Minta menu baru ya.'};
+    const op = (S._opsi || []).find(o => o.kode === pengganti) || {kode: pengganti, gram: F[pengganti].g}; const pola = POLA[S.menu.nama];
+    const it = S.menu.meals[indeks].items.find(i => i.k === kode); const lama = F[kode].n; it.k = op.kode; it.g = op.gram;
+    if (pola.filter(x => x === pola[indeks]).length > 1) S.menu.nama = 'terpisah'; S.versi++;
+    return {jawaban: `${lama} diganti ${F[op.kode].n} ${op.gram} g untuk ${WAKTU[indeks].toLowerCase()}.`, kartu: kartuDari(akg, u.usia, u.gender)}; },
+  async gantiWaktu(versi, indeks) { const u = ctx(); const akg = akgFor(u.usia, u.gender, u.bb, u.tb); if (String(S.versi) !== String(versi)) return {error: 'Menu ini sudah tidak aktif. Minta menu baru ya.'};
+    const pola = POLA[S.menu.nama]; const pakai = new Set(S.menu.meals.flatMap((m, j) => j === indeks ? [] : m.items.map(i => i.k)));
+    S.menu.meals[indeks].items = susunWaktu(akg, indeks === 0, pakai);
+    if (pola.filter(x => x === pola[indeks]).length > 1) S.menu.nama = 'terpisah'; S.versi++;
+    return {jawaban: `Menu ${WAKTU[indeks].toLowerCase()} sudah diganti.`, kartu: kartuDari(akg, u.usia, u.gender)}; },
+  async reset() { S = {makanan: [], hindari: [], menu: null, versi: 0}; return {ok: true}; }
+};
+const post = async (url, body) => { try { const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); return await r.json(); } catch (e) { return {error: 'Gagal terhubung ke server.'}; } };
+const realApi = {
+  chat: (pesan, usia, gender) => post('/api/chat', {pesan, usia, gender, bb: $('#bb').value, tb: $('#tb').value}),
+  opsi: (versi, waktu, kode) => post('/api/menu/opsi', {versi, waktu, kode}),
+  terapkan: (versi, waktu, kode, pengganti) => post('/api/menu/terapkan', {versi, waktu, kode, pengganti}),
+  gantiWaktu: (versi, waktu) => post('/api/menu/ganti-waktu', {versi, waktu}),
+  reset: () => post('/api/reset', {})
+};
+const api = DEMO ? demoApi : realApi;
+
+function proses(pesan, usia, gender) {
+  const t = pesan.toLowerCase().trim(), lengkap = !!(usia && gender), akg = lengkap ? akgFor(usia, gender, ctx().bb, ctx().tb) : null;
+  const res = {intent: 'bantuan', profil_lengkap: lengkap};
+  if (/\b(cara(nya)?|pakai(nya)?|tutorial(nya)?|panduan(nya)?|petunjuk(nya)?|help)\b/.test(t)) { res.jawaban = TEKS_CARA; return res; }
+  if (/\b(bisa apa|apa saja|fitur(nya)?|kamu siapa|siapa kamu)\b/.test(t)) { res.jawaban = TEKS_KEMAMPUAN; return res; }
+  // pantangan
+  const pm = t.match(/(?:alergi|tidak suka|ga suka|gak suka|tanpa|hindari)\s+([a-z ]+?)(?:\s+(?:tapi|dan aku|karena|ya|dong)\b|,|$)/);
+  if (pm) for (const h of pm[1].split(/\bdan\b|\batau\b/).map(x => x.trim()).filter(Boolean)) if (!S.hindari.includes(h)) S.hindari.push(h);
+  const mintaMenu = /(buatkan|bikinkan|bikin|minta|rencana|susun).*menu|\bmenu (hari|sehari)|menu untuk/.test(t);
+  if (/\b(gantinya|pengganti)\b/.test(t)) {
+    res.intent = 'ganti_makanan';
+    if (!lengkap) { res.jawaban = 'Isi umur dan jenis kelamin dulu ya, supaya penggantinya sesuai kebutuhan gizimu.'; return res; }
+    if (!S.menu) { res.jawaban = 'Buat menu dulu ya (ketik "buatkan menu"), supaya penggantinya bisa aku hitung.'; return res; }
+    const a = ALIAS_LIST.find(x => t.includes(x)), kode = a && ALIAS[a], semua = S.menu.meals.flatMap((m, i) => m.items.map(it => ({...it, i})));
+    const ada = semua.filter(x => x.k === kode || (kode && F[x.k].r === F[kode].r && !(kode in {}) && a && F[x.k].n.toLowerCase().includes(a)));
+    const tgt = ada[0] || semua.find(x => F[x.k].r === (kode ? F[kode].r : 'karbohidrat'));
+    if (!tgt) { res.jawaban = 'Makanan mana yang mau diganti? Sebutkan salah satu yang ada di menu, misalnya "gantinya tempe apa?".'; return res; }
+    const ops = opsiDemo(akg, tgt.i, tgt.k);
+    res.jawaban = `Pengganti ${F[tgt.k].n} ${tgt.g} g (${WAKTU[tgt.i].toLowerCase()}):\n` + ops.map((o, i) => `${i + 1}. ${o.teks}.`).join('\n') + '\nPorsi pengganti sudah disesuaikan supaya energinya mendekati semula. Gunakan tombol Ganti di kartu menu untuk menerapkannya.\n\n' + patokan(usia, gender);
+    return res;
+  }
+  if (mintaMenu) {
+    res.intent = 'minta_rencana_menu';
+    if (!lengkap) { res.jawaban = 'Isi umur dan jenis kelamin dulu ya, supaya porsi menunya sesuai kebutuhanmu. Setelah itu minta menunya lagi.'; return res; }
+    S.menu = susunMenu(akg); S.versi++;
+    res.kartu = kartuDari(akg, usia, gender); res.pengantar = (pm ? `Oke, ${S.hindari.join(', ')} tidak aku pakai lagi.\n` : '') + 'Usulan menu untuk satu hari:'; res.jawaban = res.pengantar; return res;
+  }
+  if (pm) { res.jawaban = `Oke, ${S.hindari.join(', ')} tidak aku pakai lagi. Menu yang kamu minta berikutnya akan menyesuaikan.`; return res; }
+  const items = /\b(makan|minum|sarapan|ngemil|abis|habis|barusan|semalam|tadi)\b/.test(t) || ALIAS_LIST.some(a => t.includes(a)) ? urai(t) : [];
+  if (items.length) {
+    res.intent = 'cek_menu';
+    if (!lengkap) { res.jawaban = 'Isi umur dan jenis kelamin dulu ya (kolom di atas), supaya hasilnya langsung dibandingkan dengan kebutuhan gizimu. Setelah itu kirim lagi ceritamu.'; return res; }
+    const tanya = [], baru = [];
+    for (const it of items) { if (it.tanya) { tanya.push(`'${it.tanya}' belum bisa aku hitung karena belum ada data yang pas.` + (it.saran ? ` Kalau cocok, ketik salah satu: ${it.saran}.` : '')); continue; }
+      const {g, asumsi} = gramDari(it); baru.push({k: it.kode, g: r1(g), asumsi}); }
+    S.makanan.push(...baru.map(b => ({k: b.k, g: b.g})));
+    if (!S.makanan.length) { res.jawaban = 'Aku belum menangkap makanan apa pun. ' + tanya.join(' '); return res; }
+    const tot = jumlah(S.makanan), persen = {}, status = {}, kebutuhan = {};
+    for (const [z] of ZAT) { kebutuhan[z] = akg[z]; persen[z] = r1(tot[z] / akg[z] * 100); status[z] = statusDari(persen[z]); }
+    const rt = Object.fromEntries(ZAT.map(([z]) => [z, r1(tot[z], z === 'energi_kal' ? 1 : 2)]));
+    const fmt = z => { const nama = NAMA_Z[z].toLowerCase(); return nama; };
+    const ok = ZAT.filter(([z]) => status[z] === 'terpenuhi').map(([z]) => fmt(z)), kurang = ZAT.filter(([z]) => status[z] === 'belum terpenuhi'), lebih = ZAT.filter(([z]) => status[z] === 'melebihi');
+    const L = [`Hari ini totalnya ${Math.round(tot.energi_kal)} kkal, protein ${r1(tot.protein_g)} g, lemak ${r1(tot.lemak_g)} g, karbohidrat ${r1(tot.kh_g)} g.`];
+    if (ok.length) L.push('Sudah terpenuhi: ' + ok.join(', ') + '.');
+    if (kurang.length) L.push('Belum terpenuhi dari kebutuhan harian: ' + kurang.map(([z, n, u]) => `${n.toLowerCase()} ${Math.round(persen[z])}% (sisa ${Math.round(akg[z] - tot[z])} ${u})`).join(', ') + '.');
+    if (lebih.length) L.push('Melebihi kebutuhan harian: ' + lebih.map(([z, n]) => `${n.toLowerCase()} ${Math.round(persen[z])}%`).join(', ') + '.');
+    const kurangZ = ZAT.filter(([z]) => persen[z] < 80).map(z => z[0]);
+    const saran = kurangZ.length ? DATA.foods.filter(f => ['karbohidrat','lauk_hewani','lauk_nabati','sayur','buah','susu'].includes(f.r) && !dihindari(f)).map(f => { const x = gizi(f.k, f.g); return {nama: f.n, gram: f.g, skor: kurangZ.reduce((s, z) => s + Math.min(x[z] / akg[z] * 100, 100 - persen[z]), 0)}; }).sort((a, b) => b.skor - a.skor).slice(0, 3) : [];
+    if (saran.length) L.push('Untuk melengkapi kebutuhan hari ini, bisa tambah: ' + saran.map(s => `${s.nama} (${s.gram} g)`).join('; ') + '.');
+    for (const b of baru) if (b.asumsi) L.push(`Catatan: jumlah ${nm(b.k)} tidak disebut, dihitung 1 porsi standar (${F[b.k].g} g).`);
+    L.push(DISK); if (tanya.length) L.push('Perlu dicek: ' + tanya.join(' ')); L.push('', patokan(usia, gender));
+    Object.assign(res, {jawaban: L.join('\n'), total: rt, persen_target: persen, kebutuhan, status, saran}); return res;
+  }
+  const pg = pengetahuan(t);
+  res.jawaban = pg || (/\b(?:itu apa|apa itu|fungsi|manfaat|penting|bahaya|kandungan|apa bedanya|kenapa|mengapa|sumber)\b|\?\s*$/.test(t.toLowerCase()) && !/\b(?:buatkan|bikin|susun|rencana|rekomendasi|menu)\b/.test(t.toLowerCase()) ? BELUM_ADA : TEKS_UMUM); return res;
+}
+
+/* ---------- UI ---------- */
+const log = $('#log');
+let bukaChat = () => {};
+const angka = id => parseFloat($(id).value.replace(',', '.'));
+const ctx = () => { const b = angka('#bb'), h = angka('#tb'), ok = b >= 3 && b <= 250 && h >= 40 && h <= 250; return {bb: ok ? b : null, tb: ok ? h : null, usia: (u => u >= 4 && u <= 18 ? u : null)(parseInt($('#usia').value)), gender: $('#seg .on')?.dataset.g || '', mentah: parseInt($('#usia').value) || null}; };
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); }
+function scrollBawah() { log.scrollTop = log.scrollHeight; }
+function barisBot(isi, kelas = '') { const r = el('div', 'row'); r.appendChild(avaM()); const b = el('div', 'bub ' + kelas); if (typeof isi === 'string') b.textContent = isi; else if (isi) b.appendChild(isi); r.appendChild(b); log.appendChild(r); scrollBawah(); return b; }
+function barisUser(t) { const r = el('div', 'row u'); r.appendChild(el('div', 'bub', t)); log.appendChild(r); scrollBawah(); }
+function mengetik() { const r = el('div', 'row'); r.appendChild(avaM()); const b = el('div', 'bub typing'); b.innerHTML = '<i></i><i></i><i></i>'; r.appendChild(b); log.appendChild(r); scrollBawah(); return r; }
+
+const WARNA = {'belum terpenuhi': 'var(--amber)', 'terpenuhi': 'var(--sage)', 'melebihi': 'var(--rose)'};
+const KELAS = {'belum terpenuhi': 'belum', 'terpenuhi': 'ok', 'melebihi': 'lebih'};
+function cincin(z, nama, sat, total, target, persen, status) {
+  const C = 2 * Math.PI * 28, d = el('div', 'rg');
+  d.innerHTML = `<svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" cx="35" cy="35" r="28" stroke="${WARNA[status]}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+    <div class="pct">${Math.round(persen)}%</div><b>${nama}</b><small>${total} / ${target} ${sat}</small><span class="st ${KELAS[status]}">${status}</span>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { d.querySelector('.fg').style.strokeDashoffset = C * (1 - Math.min(persen, 100) / 100); }));
+  return d;
+}
+function tampilHasil(j) {
+  const bungkus = el('div'), baris = j.jawaban.split('\n'), ada = j.total && j.persen_target && Object.keys(j.persen_target).length;
+  bungkus.appendChild(el('div', 'ringkas', baris[0]));
+  if (ada) {
+    const g = el('div', 'rings');
+    for (const [z, n, u] of ZAT) g.appendChild(cincin(z, n, u, j.total[z], j.kebutuhan[z], j.persen_target[z], j.status[z]));
+    bungkus.appendChild(g);
+    bungkus.insertAdjacentHTML('beforeend', '<div class="legend"><span><i style="background:var(--amber)"></i>belum terpenuhi (&lt;80%)</span><span><i style="background:var(--sage)"></i>terpenuhi (80–120%)</span><span><i style="background:var(--rose)"></i>melebihi (&gt;120%)</span></div>');
+  }
+  if (j.saran && j.saran.length) { const s = el('div', 'saran'); s.appendChild(el('b', '', 'Bisa ditambah: ')); for (const x of j.saran) s.appendChild(el('span', 'chip', `${x.nama} ${x.gram} g`)); s.childNodes.forEach(n => n.nodeType === 1 && n.tagName === 'SPAN' && (n.style.marginRight = '6px')); bungkus.appendChild(s); }
+  const dt = el('details'); dt.appendChild(el('summary', '', 'Lihat penjelasan lengkap')); dt.appendChild(el('p', '', baris.slice(1).join('\n').trim())); bungkus.appendChild(dt);
+  barisBot(bungkus, 'wide');
+}
+function matikanKartuLama() { $$('.menu button').forEach(b => b.disabled = true); $$('.menu .opsi').forEach(o => o.remove()); }
+function isiKartu(wadah, k, pengantar) {
+  wadah.textContent = ''; wadah.classList.add('menu');
+  wadah.appendChild(el('h4', '', (pengantar || 'Usulan menu untuk satu hari').replace(/:$/, '').split('\n').pop()));
+  const grid = el('div', 'mgrid');
+  for (const w of k.waktu) {
+    const box = el('div', 'mw f' + (w.indeks)); box.appendChild(el('h5', '', w.waktu));
+    for (const m of w.makanan) {
+      const baris = el('div', 'it'), kotak = el('div');
+      const sp = el('span'); sp.innerHTML = `<b>${m.nama}</b><small>${m.gram} g</small>`; baris.appendChild(sp);
+      const b = el('button', 'mini', 'Ganti'); b.type = 'button';
+      b.onclick = async () => {
+        if (kotak.firstChild) { kotak.textContent = ''; return; }
+        $$('.menu .opsi').forEach(o => o.remove());
+        b.disabled = true; const j = await api.opsi(k.versi, w.indeks, m.kode); b.disabled = false;
+        const o = el('div', 'opsi');
+        if (j.error) o.appendChild(el('span', 'lab', j.error)); else { o.appendChild(el('span', 'lab', j.judul));
+          for (const p of j.pilihan) { const ob = el('button', '', p.teks); ob.type = 'button'; ob.onclick = async () => { ob.disabled = true; const h = await api.terapkan(k.versi, w.indeks, m.kode, p.kode);
+            if (h.error) { toast(h.error); return; } isiKartu(wadah, h.kartu, pengantar); wadah.classList.add('flash'); toast(h.jawaban); }; o.appendChild(ob); } }
+        kotak.appendChild(o);
+      };
+      baris.appendChild(b); box.appendChild(baris); box.appendChild(kotak);
+    }
+    if (w.tombol) { const gb = el('button', 'mini full', w.tombol); gb.type = 'button'; gb.onclick = async () => { gb.disabled = true; const h = await api.gantiWaktu(k.versi, w.indeks); if (h.error) { toast(h.error); gb.disabled = false; return; } isiKartu(wadah, h.kartu, pengantar); toast(h.jawaban); }; box.appendChild(gb); }
+    grid.appendChild(box);
+  }
+  wadah.appendChild(grid);
+  if (k._ringkas) {
+    const s = el('div', 'sum'), e = Math.round(k._ringkas.pe), p = Math.round(k._ringkas.pp);
+    s.innerHTML = `<div>Energi sehari<b>${e}%</b><div class="bar"><i style="width:${Math.min(e, 100)}%;background:${e >= 80 && e <= 120 ? 'var(--sage)' : 'var(--amber)'}"></i></div></div><div>Protein sehari<b>${p}%</b><div class="bar"><i style="width:${Math.min(p, 100)}%;background:${p >= 80 && p <= 120 ? 'var(--sage)' : 'var(--amber)'}"></i></div></div>`;
+    wadah.appendChild(s);
+  }
+  const ket = el('div', 'ket'); for (const t of k.keterangan) ket.appendChild(el('p', '', t)); wadah.appendChild(ket);
+}
+function render(j) {
+  if (j.error) { barisBot('Maaf: ' + j.error); return; }
+  if (j.kartu) { matikanKartuLama(); const w = el('div'); barisBot(w, 'wide'); isiKartu(w, j.kartu, j.pengantar); return; }
+  if (j.total && Object.keys(j.persen_target || {}).length) { tampilHasil(j); return; }
+  barisBot(j.jawaban);
+}
+async function kirimPesan(teks) {
+  teks = teks.trim(); if (!teks) return;
+  barisUser(teks);
+  const {usia, gender, mentah} = ctx(), tipe = mengetik(); maskot('mikir');
+  const j = await api.chat(teks, usia || mentah, gender);  // umur di luar 4-18 tetap dikirim agar server menjawab "di luar cakupan", bukan "isi umur dulu"
+  tipe.remove(); render(j); reaksi(j);
+  if (j.intent && !j.profil_lengkap && /isi umur/i.test(j.jawaban || '')) { const p = $('#profilPanel'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); $('#usia').focus({preventScroll: true}); }
+}
+$('#f').onsubmit = e => { e.preventDefault(); const i = $('#pesan'); const t = i.value; i.value = ''; kirimPesan(t); };
+$$('.chip[data-c]').forEach(c => c.onclick = () => { bukaChat(); kirimPesan(c.dataset.c); });
+$('#reset').onclick = async () => { await api.reset(); log.style.opacity = 0; await sleep(250); log.innerHTML = ''; log.style.opacity = 1; sapa(); toast('Hari baru dimulai: catatan dan pantangan dikosongkan'); };
+function sapa() {
+  const b = barisBot(el('div'), 'wide'); const w = b.firstChild;
+  w.innerHTML = '<div class="ringkas">Halo! Aku Zizi 👋</div><div style="white-space:normal;color:var(--ink2);font-size:14.5px">Isi umur dan jenis kelamin di bagian atas jendela ini, lalu ceritakan makananmu. Atau pilih salah satu contoh:</div>';
+  const cs = el('div', 'chips'); cs.style.marginTop = '12px';
+  for (const c of ['tadi pagi aku makan nasi putih sama telur', 'buatkan menu untuk hari ini', 'bisa apa saja kamu?']) { const x = el('button', 'chip', c); x.type = 'button'; x.onclick = () => kirimPesan(c); cs.appendChild(x); }
+  w.appendChild(cs);
+}
+
+/* profil */
+function infoProfil() {
+  const {usia, gender} = ctx(), i = $('#profilInfo'), mentah = $('#usia').value;
+  const bbm = $('#bb').value, tbm = $('#tb').value, {bb, tb} = ctx();
+  if (mentah !== '' && !usia) i.textContent = 'Cek Gizi untuk usia 4–18 tahun (TK sampai SMA).';
+  else if ((bbm === '') !== (tbm === '')) i.textContent = 'Berat dan tinggi diisi keduanya, atau kosongkan keduanya.';
+  else if (bbm !== '' && !bb) i.textContent = 'Berat harus 3–250 kg dan tinggi 40–250 cm.';
+  else if (usia && gender) { const a = akgFor(usia, gender); const aa = a && akgFor(usia, gender, bb, tb); i.innerHTML = a ? `Kelompok <b>${a.kelompok} tahun</b> · kebutuhan ${Math.round(aa.energi_kal)} kkal/hari, protein ${Math.round(aa.protein_g)} g` + (aa.disesuaikan ? ' <b>(disesuaikan BB/TB)</b>' : ' (acuan; isi berat &amp; tinggi untuk menyesuaikan)') : 'Umur di luar rentang.'; }
+  else i.textContent = 'Isi umur (4–18 tahun) dan jenis kelamin untuk melihat kebutuhan hariannya.';
+}
+$$('#seg button').forEach(b => b.onclick = () => { $$('#seg button').forEach(x => x.classList.remove('on')); b.classList.add('on'); infoProfil(); });
+$('#usia').oninput = $('#bb').oninput = $('#tb').oninput = infoProfil;
+
+/* ---------- halaman ---------- */
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+$$('.reveal').forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+// count up
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = +e.target.dataset.hitung, s = performance.now();
+  const tick = n => { const p = Math.min((n - s) / 1200, 1); e.target.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString('id-ID'); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); io2.unobserve(e.target); }), {threshold: .5});
+$$('[data-hitung]').forEach(e => io2.observe(e));
+// nav aktif
+const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+$$('section[id]').forEach(s => io3.observe(s));
+// langkah
+let contohChat = $('.step.on').dataset.c;
+$$('.step').forEach((s, i) => s.onclick = () => { $$('.step').forEach(x => x.classList.remove('on')); s.classList.add('on'); contohChat = s.dataset.c; $('#cn').textContent = i + 1; $('#cq').textContent = contohChat; });
+$('#cobaCh').onclick = () => { bukaChat(); setTimeout(() => kirimPesan(contohChat), 450); };
+// kalkulator rumus
+const kf = $('#kf'); for (const k of ['AP001','CP076','ER004','JR006','FP024','DP002']) kf.add(new Option(F[k].n, k));
+function hitungKalk() { const k = kf.value, g = +$('#kg').value, f = F[k], v = f.v.energi_kal, hasil = v * g / 100;
+  $('#kgv').textContent = g; $('#kh').textContent = Math.round(hasil * 10) / 10;
+  $('#krumus').innerHTML = `gizi = kandungan per 100 g ÷ 100 × berat<br><b>${Math.round(hasil * 10) / 10} kkal</b> = ${v} ÷ 100 × ${g}`;
+  $('#kd').textContent = `${f.n}: ${v} kkal per 100 g · protein ${r1(f.v.protein_g * g / 100)} g · lemak ${r1(f.v.lemak_g * g / 100)} g`;
+  const pct = hasil / 2250 * 100; $('#kb').style.width = Math.min(pct, 100) + '%'; $('#kp').textContent = `≈ ${r1(pct, 0)}% dari kebutuhan energi sehari (contoh 2.250 kkal)`; }
+for (const [a, b] of [['4-6','4–6'],['7-9','7–9'],['10-12','10–12'],['13-15','13–15'],['16-18','16–18']]) { const c = el('span', 'chip', b + ' th'); c.style.cursor = 'default'; $('#kelUmur').appendChild(c); }
+$('#kelUmur').insertAdjacentHTML('afterend', '<p style="margin:12px 0 0;font-size:13px;color:var(--ink2)"><b>Berat dan tinggi badan (opsional).</b> Tabel AKG dibuat untuk orang acuan tiap kelompok (misalnya perempuan 13–15 th: 48 kg, 156 cm). Kalau kamu mengisi berat dan tinggi, energi, lemak, karbohidrat, serat, dan protein disesuaikan dengan ukuran tubuhmu. Zat besi, kalsium, dan vitamin A tetap.</p>');
+kf.onchange = hitungKalk; $('#kg').oninput = hitungKalk; hitungKalk();
+sapa();
+
+/* ---------- jendela mengambang: buka, geser, ubah ukuran, perbesar ---------- */
+const wd = $('#widget'), fab = $('#fab'), seluler = () => matchMedia('(max-width:640px)').matches;
+const vw = () => innerWidth, vh = () => innerHeight;
+let rect = null, sebelumMaks = null;
+function pasang() { if (!rect) return; wd.style.left = rect.x + 'px'; wd.style.top = rect.y + 'px'; wd.style.width = rect.w + 'px'; wd.style.height = rect.h + 'px'; }
+function jepit() { if (!rect) return; rect.w = Math.min(Math.max(rect.w, 320), vw() - 8); rect.h = Math.min(Math.max(rect.h, 420), vh() - 8);
+  rect.x = Math.min(Math.max(rect.x, 4), vw() - rect.w - 4); rect.y = Math.min(Math.max(rect.y, 4), vh() - rect.h - 4); pasang(); }
+bukaChat = function () {
+  if (!wd.hidden && !wd.classList.contains('tutup')) { if (!seluler()) wd.querySelector('#pesan').focus(); return; }
+  if (!rect) { const w = Math.min(430, vw() - 32), h = Math.min(660, vh() - 48); rect = {w, h, x: vw() - w - 24, y: vh() - h - 24}; }
+  $('#fabTip').classList.remove('on'); maskot('lambai', 2200); wd.classList.remove('tutup'); wd.hidden = false; jepit(); wd.classList.remove('muncul'); void wd.offsetWidth; wd.classList.add('muncul');
+  fab.classList.add('sembunyi'); setTimeout(() => { scrollBawah(); if (!seluler()) $('#pesan').focus(); }, 350);
+};
+function ciutkan() { wd.classList.add('tutup'); setTimeout(() => { wd.hidden = true; wd.classList.remove('tutup'); fab.classList.remove('sembunyi'); }, 220); }
+$('#tutup').onclick = ciutkan; fab.onclick = bukaChat; $('#bukaBesar').onclick = bukaChat;
+$$('a[href="#chat"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); bukaChat(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !wd.hidden) ciutkan(); });
+$('#maks').onclick = () => { if (sebelumMaks) { rect = sebelumMaks; sebelumMaks = null; } else { sebelumMaks = {...rect}; const w = Math.min(980, vw() - 40), h = vh() - 40; rect = {w, h, x: (vw() - w) / 2, y: 20}; } wd.style.transition = '.3s'; jepit(); setTimeout(() => wd.style.transition = '', 320); setTimeout(scrollBawah, 330); };
+// geser lewat header
+$('#drag').addEventListener('pointerdown', e => { if (seluler() || e.target.closest('.ib')) return; const sx = e.clientX - rect.x, sy = e.clientY - rect.y; sebelumMaks = null; document.body.classList.add('menarik'); $('#drag').setPointerCapture(e.pointerId);
+  const gerak = ev => { rect.x = ev.clientX - sx; rect.y = ev.clientY - sy; jepit(); };
+  const lepas = () => { document.body.classList.remove('menarik'); $('#drag').removeEventListener('pointermove', gerak); $('#drag').removeEventListener('pointerup', lepas); };
+  $('#drag').addEventListener('pointermove', gerak); $('#drag').addEventListener('pointerup', lepas); });
+$('#drag').addEventListener('dblclick', e => { if (!e.target.closest('.ib') && !seluler()) $('#maks').click(); });
+// ubah ukuran lewat 4 sudut
+$$('.grip').forEach(g => g.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const d = g.dataset.d, a = {...rect}, sx = e.clientX, sy = e.clientY; sebelumMaks = null; document.body.classList.add('menarik'); g.setPointerCapture(e.pointerId);
+  const gerak = ev => { const dx = ev.clientX - sx, dy = ev.clientY - sy; let {x, y, w, h} = a;
+    if (d.includes('r')) w = a.w + dx; if (d.includes('b')) h = a.h + dy;
+    if (d.includes('l')) { w = Math.max(320, a.w - dx); x = a.x + a.w - w; } if (d.includes('t')) { h = Math.max(420, a.h - dy); y = a.y + a.h - h; }
+    rect = {x, y, w: Math.max(320, w), h: Math.max(420, h)}; jepit(); };
+  const lepas = () => { document.body.classList.remove('menarik'); g.removeEventListener('pointermove', gerak); g.removeEventListener('pointerup', lepas); scrollBawah(); };
+  g.addEventListener('pointermove', gerak); g.addEventListener('pointerup', lepas); }));
+addEventListener('resize', jepit);
+
+/* ---------- maskot Zizi: karakter orisinal buatan sendiri ---------- */
+function svgMaskot(mini, aktif) {
+  return `<svg class="maskot" ${aktif ? 'data-aktif' : ''} data-s="diam" viewBox="${mini ? '34 28 132 124' : '0 0 200 210'}" aria-hidden="true">
+<ellipse cx="100" cy="201" rx="50" ry="7" fill="rgba(75,45,20,.16)"/>
+<g class="badan">
+ <rect x="64" y="136" width="72" height="60" rx="30" fill="#5E8C61"/>
+ <circle cx="100" cy="166" r="12" fill="#fff"/><path d="M100 160 q-6-6-9 0 q-2 8 9 12 q11-4 9-12 q-3-6-9 0z" fill="#C2563F"/><path d="M100 160 q1-5 5-6" stroke="#4A7350" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M68 150 Q52 160 55 178" stroke="#F2C9A0" stroke-width="13" stroke-linecap="round" fill="none"/>
+ <g class="lengan"><path d="M132 150 Q150 158 154 178" stroke="#F2C9A0" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+ <ellipse cx="84" cy="196" rx="13" ry="6" fill="#C77D3E"/><ellipse cx="116" cy="196" rx="13" ry="6" fill="#C77D3E"/>
+ <circle cx="42" cy="96" r="10" fill="#F2C9A0"/><circle cx="158" cy="96" r="10" fill="#F2C9A0"/>
+ <circle cx="100" cy="92" r="60" fill="#F7D6B4"/>
+ <g class="daun"><path d="M100 36 C95 14 76 8 63 13 C68 30 83 40 100 38Z" fill="#5E8C61"/><path d="M100 38 C106 16 127 10 141 16 C135 33 118 42 100 40Z" fill="#7FA97F"/><path d="M100 42 L100 26" stroke="#4A7350" stroke-width="3" stroke-linecap="round"/></g>
+ <ellipse cx="65" cy="108" rx="10" ry="6" fill="#F4A58F" opacity=".75"/><ellipse cx="135" cy="108" rx="10" ry="6" fill="#F4A58F" opacity=".75"/>
+ <g class="mata"><g class="bola"><ellipse cx="78" cy="92" rx="8.5" ry="10.5" fill="#2F211A"/><circle cx="81" cy="88" r="3.2" fill="#fff"/><ellipse cx="122" cy="92" rx="8.5" ry="10.5" fill="#2F211A"/><circle cx="125" cy="88" r="3.2" fill="#fff"/></g></g>
+ <g class="mata-senang"><path d="M68 95 Q78 82 88 95" stroke="#2F211A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M112 95 Q122 82 132 95" stroke="#2F211A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ <path class="mu-diam" d="M89 113 Q100 124 111 113" stroke="#2F211A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <g class="mu-senang"><path d="M85 110 Q100 138 115 110Z" fill="#8C2F23" stroke="#2F211A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="100" cy="126" rx="7" ry="4" fill="#F28B7A"/></g>
+ <ellipse class="mu-mikir" cx="100" cy="118" rx="5.5" ry="7" fill="#2F211A"/>
+ <path class="mu-bingung" d="M89 121 Q95 113 100 120 Q105 127 111 118" stroke="#2F211A" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <g class="pikir" fill="#C77D3E"><circle cx="152" cy="42" r="4"/><circle cx="164" cy="28" r="5"/><circle cx="180" cy="12" r="6.5"/></g>
+ <g class="kilat" fill="#D9A441"><path d="M38 54l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M162 62l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/></g>
+</g></svg>`;
+}
+$$('[data-mk]').forEach(e => { e.innerHTML = svgMaskot(e.dataset.mk === 'mini', e.hasAttribute('data-aktif')); });
+function avaM() { const a = el('div', 'ava mk'); a.innerHTML = svgMaskot(true, false); return a; }
+let _pulih;
+function maskot(s, ms = 0) {
+  $$('.maskot[data-aktif]').forEach(m => m.dataset.s = s); clearTimeout(_pulih);
+  if (ms) _pulih = setTimeout(() => $$('.maskot[data-aktif]').forEach(m => m.dataset.s = 'diam'), ms);
+}
+// mata mengikuti kursor
+let _mt = 0;
+addEventListener('pointermove', e => { if (_mt) return; _mt = requestAnimationFrame(() => { _mt = 0;
+  $$('.maskot').forEach(m => { const r = m.getBoundingClientRect(); if (!r.width) return;
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .45), d = Math.hypot(dx, dy) || 1, k = Math.min(d / 160, 1) * 4.5;
+    m.style.setProperty('--px', (dx / d * k).toFixed(1) + 'px'); m.style.setProperty('--py', (dy / d * k).toFixed(1) + 'px'); }); }); });
+// gelembung ucapan di hero
+const TIPS = ['Halo! Aku Zizi 👋 Ceritakan makananmu, ya!', 'Sarapan membantu kamu tetap fokus di kelas.', 'Jangan lupa air putih, minimal yang cukup untuk harimu.', 'Sayur dan buah membantu kebutuhan serat.', 'Coba tanya: "protein penting ga?"', 'Mau menu sehari? Ketik "buatkan menu".', 'Baca penjelasan lengkap di menu Info Gizi ya.'];
+const mkB = $('#mkBubble'); let tipI = 0, tipTahan = 0;
+function bicara(teks, tombol) { mkB.classList.add('ganti'); setTimeout(() => { mkB.textContent = teks;
+  if (tombol) { const b = el('button', '', 'Ngobrol yuk →'); b.type = 'button'; b.onclick = e => { e.stopPropagation(); bukaChat(); }; mkB.appendChild(b); }
+  mkB.classList.remove('ganti'); }, 220); }
+bicara(TIPS[0]);
+setInterval(() => { if (document.hidden || Date.now() < tipTahan) return; tipI = (tipI + 1) % TIPS.length; bicara(TIPS[tipI]); }, 6500);
+const REAKSI = ['Hihi, geli! 😆', 'Aku Zizi! Siap bantu hitung gizimu.', 'Ayo cerita, tadi kamu makan apa?', 'Makan yang beragam itu seru lho!'];
+$('#mkHero').onclick = () => { maskot('geli', 900); setTimeout(() => $$('.maskot[data-aktif]').forEach(m => { if (m.dataset.s === 'geli') m.dataset.s = 'senang'; }), 750); setTimeout(() => maskot('diam'), 2200);
+  tipTahan = Date.now() + 8000; bicara(acak(REAKSI), true); };
+$('#mkHero').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#mkHero').click(); } };
+// bisikan dekat tombol chat
+setTimeout(() => { if (wd.hidden && !fab.classList.contains('sembunyi')) { $('#fabTip').classList.add('on'); setTimeout(() => $('#fabTip').classList.remove('on'), 5500); } }, 5000);
+// reaksi terhadap jawaban
+function reaksi(j) {
+  if (j.error || /^Maaf/.test(j.jawaban || '')) return maskot('bingung', 2600);
+  if (j.status && Object.keys(j.status).length) { const ok = Object.values(j.status).filter(s => s !== 'belum terpenuhi').length; return maskot(ok >= 5 ? 'senang' : 'semangat', 3200); }
+  if (j.kartu) return maskot('senang', 3000);
+  maskot('lambai', 1800);
+}
+
+/* ---------- halaman Info Gizi ---------- */
+const KAT = {
+  'Zat gizi utama': ['Fungsi Protein bagi Tubuh','Fungsi Karbohidrat bagi Tubuh','Fungsi Lemak bagi Tubuh','Protein Nabati vs Hewani','Karbohidrat Sederhana vs Kompleks','Lemak Jenuh vs Tak Jenuh','Lemak Trans','Fungsi Serat Pangan'],
+  'Vitamin dan mineral': ['Vitamin dan Mineral: Gambaran Umum','Vitamin Larut Air vs Larut Lemak','Zat Besi dan Anemia pada Remaja','Kalsium untuk Pertumbuhan Tulang','Vitamin C dan Daya Tahan Tubuh','Vitamin A dan Kesehatan Mata','Vitamin B dan Energi','Vitamin D dan Tulang','Vitamin E dan Antioksidan','Vitamin K dan Pembekuan Darah','Zink (Seng) dan Daya Tahan','Yodium dan Gondok','Magnesium dan Otot','Kalium dan Cairan Tubuh'],
+  'Kebiasaan makan': ['Pentingnya Sarapan Sehat','Sarapan Telur dan Manfaatnya','Air Putih dan Hidrasi','Batasan Gula Tambahan','Natrium dan Garam Berlebih','Makanan Ultra-Proses dan Cepat Saji','Rasa Manis pada Buah vs Kepadatan Kalori','Kolesterol dan Makanan'],
+  'Tabel kebutuhan': ['Tabel AKG Energi dan Zat Gizi Utama','Tabel AKG Vitamin dan Mineral'],
+  'Pedoman dan tubuh': ['Pedoman Gizi Seimbang Isi Piringku','Kebutuhan Gizi Berbeda Tiap Orang','Gizi untuk Remaja SMP vs SMA','Berat Badan Sehat dan IMT Remaja','Kebutuhan Gizi dan Olahraga Remaja','Alergi Makanan dan Intoleransi']
+};
+const WARNA_KAT = {'Tabel kebutuhan': '#6B5647', 'Zat gizi utama': 'var(--caramel-d)', 'Vitamin dan mineral': 'var(--sage)', 'Kebiasaan makan': '#B07A12', 'Pedoman dan tubuh': 'var(--rose)'};
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* tabel kebutuhan: hanya info di halaman (Zizi tidak menjawab pertanyaan tabel) */
+const KEL = [['4-6', 'Semua', '4–6 th'], ['7-9', 'Semua', '7–9 th'], ['10-12', 'Laki-laki', '10–12 th L'], ['10-12', 'Perempuan', '10–12 th P'], ['13-15', 'Laki-laki', '13–15 th L'], ['13-15', 'Perempuan', '13–15 th P'], ['16-18', 'Laki-laki', '16–18 th L'], ['16-18', 'Perempuan', '16–18 th P']];
+const akgBaris = (k, g) => DATA.akg.find(a => a.kelompok === k && (a.gender === g || (g === 'Semua' && ['Laki-laki', 'Perempuan'].includes(a.gender))));
+const MIKRO = { // dari Permenkes 28/2019, Tabel 2 dan 3: [Vit C mg, Vit D mcg, Vit E, Vit K mcg, B12 mcg, Folat mcg, Zink mg, Yodium mcg, Magnesium mg, Kalium mg]
+  '4-6|Semua': [45, 15, 7, 20, 1.5, 200, 5, 120, 95, 2700], '7-9|Semua': [45, 15, 8, 25, 2.0, 300, 5, 120, 135, 3200],
+  '10-12|Laki-laki': [50, 15, 11, 35, 3.5, 400, 8, 120, 160, 3900], '10-12|Perempuan': [50, 15, 15, 35, 3.5, 400, 8, 120, 170, 4400],
+  '13-15|Laki-laki': [75, 15, 15, 55, 4.0, 400, 11, 150, 225, 4800], '13-15|Perempuan': [65, 15, 15, 55, 4.0, 400, 9, 150, 220, 4800],
+  '16-18|Laki-laki': [90, 15, 15, 55, 4.0, 400, 11, 150, 270, 5300], '16-18|Perempuan': [75, 15, 15, 55, 4.0, 400, 9, 150, 230, 5000]
+};
+function tabelHtml(kepala, baris) { return '<div style="overflow-x:auto"><table class="hi-tabel"><thead><tr>' + kepala.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' + baris.map(r => '<tr>' + r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('') + '</tr>').join('') + '</tbody></table></div>'; }
+const TABEL = {
+  'Tabel AKG Energi dan Zat Gizi Utama': { ringkas: 'Kebutuhan harian energi, protein, lemak, karbohidrat, serat, zat besi, kalsium, dan vitamin A untuk usia 4–18 tahun.',
+    html: () => tabelHtml(['Kelompok', 'Energi (kkal)', 'Protein (g)', 'Lemak (g)', 'Karbohidrat (g)', 'Serat (g)', 'Zat besi (mg)', 'Kalsium (mg)', 'Vit A (mcg)'],
+      KEL.map(([k, g, n]) => { const a = akgBaris(k, g); return [n, a.energi_kal, a.protein_g, a.lemak_g, a.kh_g, a.serat_g, a.besi_mg, a.kalsium_mg, a.vit_a]; })),
+    catatan: 'Angka untuk orang dengan berat dan tinggi badan acuan tiap kelompok. Di chat, kamu bisa mengisi berat dan tinggi badan supaya energi dan protein disesuaikan.' },
+  'Tabel AKG Vitamin dan Mineral': { ringkas: 'Kebutuhan harian beberapa vitamin dan mineral untuk usia 4–18 tahun, menurut tabel AKG 2019.',
+    html: () => tabelHtml(['Kelompok', 'Vit C (mg)', 'Vit D (mcg)', 'Vit E*', 'Vit K (mcg)', 'B12 (mcg)', 'Folat (mcg)', 'Zink (mg)', 'Yodium (mcg)', 'Magnesium (mg)', 'Kalium (mg)'],
+      KEL.map(([k, g, n]) => [n, ...MIKRO[k + '|' + g]])),
+    catatan: 'L = laki-laki, P = perempuan. *Vit E tercantum dalam satuan mcg pada tabel AKG 2019. Zizi belum menghitung vitamin dan mineral ini dari makananmu.' }
+};
+const INFO = [...DATA.peng.map(t => ({...t, id: slug(t.topik), kat: Object.keys(KAT).find(k => KAT[k].includes(t.topik))})).filter(t => t.kat),
+  ...Object.entries(TABEL).map(([topik, v]) => ({topik, id: slug(topik), kat: 'Tabel kebutuhan', kk: [], inti: [v.ringkas], tabel: v}))];
+INFO.forEach(t => { t.zizi = !t.tabel && (pengetahuan(t.kk[0]) || '').startsWith(t.topik + ':'); });
+
+let katAktif = 'Semua';
+const hal = $('#info');
+function lencana(t) { const b = el('span', 'hi-lencana ' + (t.zizi ? 'ya' : 'tidak'), t.zizi ? '✓ Bisa ditanya ke Zizi' : 'ⓘ Hanya info di halaman'); b.title = t.zizi ? 'Zizi bisa menjawab pertanyaan tentang topik ini di chat.' : 'Info ini hanya ada di halaman. Zizi belum bisa menjawab pertanyaan tentang ini.'; return b; }
+function kartuInfo(t) { const a = el('a', 'hi-kartu'); a.href = '#info/' + t.id;
+  const s = el('small', '', t.kat); s.style.color = WARNA_KAT[t.kat]; a.append(s, el('h3', '', t.topik), el('p', '', t.inti[0]), lencana(t), el('em', '', 'Baca selengkapnya →')); return a; }
+function gambarDaftar() {
+  const q = $('#hiCari').value.trim().toLowerCase(), g = $('#hiGrid'); g.innerHTML = '';
+  const cocok = INFO.filter(t => (katAktif === 'Semua' || t.kat === katAktif) && (!q || (t.topik + ' ' + t.kk.join(' ') + ' ' + t.inti.join(' ')).toLowerCase().includes(q)));
+  for (const t of cocok) g.appendChild(kartuInfo(t));
+  if (!cocok.length) g.appendChild(el('div', 'hi-kosong', 'Topik itu belum ada. Coba kata lain, atau tanya langsung ke Zizi di chat.'));
+}
+const kk = $('#hiKat');
+for (const k of ['Semua', ...Object.keys(KAT)]) { const b = el('button', k === 'Semua' ? 'on' : '', k); b.type = 'button'; b.onclick = () => { katAktif = k; $$('#hiKat button').forEach(x => x.classList.toggle('on', x === b)); gambarDaftar(); }; kk.appendChild(b); }
+$('#hiCari').oninput = gambarDaftar;
+function gambarDetail(t) {
+  const d = $('#hiDetail'); d.innerHTML = '';
+  const kembali = el('a', '', '← Semua topik'); kembali.href = '#info'; kembali.style.cssText = 'display:block;margin-bottom:16px;font-weight:700;color:var(--caramel-d);text-decoration:none';
+  const s = el('span', 'eyebrow', t.kat); s.style.color = WARNA_KAT[t.kat];
+  const ul = el('ol', 'hi-poin'); if (!t.tabel) t.inti.forEach((x, i) => { const li = el('li', '', x); li.dataset.n = i + 1; ul.appendChild(li); });
+  const info = el('div', 'hi-zizi ' + (t.zizi ? 'ya' : 'tidak'));
+  info.innerHTML = t.zizi ? '<b>✓ Bisa ditanya ke Zizi.</b> Zizi bisa menjawab pertanyaan tentang topik ini di chat.' : '<b>ⓘ Hanya info di halaman.</b> Zizi belum bisa menjawab pertanyaan tentang ini, jadi bacanya di sini ya.';
+  let tb = null; if (t.tabel) { tb = el('div'); tb.innerHTML = t.tabel.html() + `<p class="hi-catatan" style="margin-top:12px">${t.tabel.catatan}</p>`; }
+  const aksi = el('div', 'hi-aksi'), sb = el('a', 'btn ghost', 'Semua topik'); sb.href = '#info';
+  if (t.zizi) { const tz = el('button', 'btn', 'Tanya Zizi soal ini'); tz.type = 'button'; tz.onclick = () => { bukaChat(); setTimeout(() => kirimPesan(t.kk[0]), 450); }; aksi.append(tz); } aksi.append(sb);
+  const lain = INFO.filter(x => x.kat === t.kat && x.id !== t.id).slice(0, 3), blok = el('div', 'hi-lain');
+  if (lain.length) { blok.appendChild(el('h4', '', 'Topik terkait')); const g = el('div', 'hi-grid'); lain.forEach(x => g.appendChild(kartuInfo(x))); blok.appendChild(g); }
+  d.append(kembali, s, el('h2', '', t.topik), info, ...(tb ? [tb] : [ul]), aksi, blok);
+}
+function rute() {
+  const m = location.hash.match(/^#info(?:\/([a-z0-9-]+))?$/);
+  if (m) { const t = m[1] && INFO.find(x => x.id === m[1]);
+    hal.hidden = false; document.body.style.overflow = 'hidden'; hal.scrollTop = 0;
+    $('#hiDetail').hidden = !t; $('.hi-head').hidden = $('#hiGrid').hidden = $('#hiKat').hidden = $('#hiLegenda').hidden = !!t;
+    if (t) { gambarDetail(t); maskot('senang', 1800); } else gambarDaftar();
+  } else if (!hal.hidden) { hal.hidden = true; document.body.style.overflow = '';
+    const tujuan = location.hash.length > 1 && document.querySelector(location.hash); if (tujuan) tujuan.scrollIntoView(); }
+}
+addEventListener('hashchange', rute); rute();
+</script>
+</body>
+</html>

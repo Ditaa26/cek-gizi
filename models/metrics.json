@@ -1,0 +1,32 @@
+{
+ "matcher": {
+  "tanpa_latihan_hanya_nama_tkpi": {
+   "top1": 0.6618,
+   "top3": 0.8493,
+   "n_uji": 272,
+   "n_teks_baru": 90,
+   "top1_teks_baru": 0.6444
+  },
+  "terlatih_alias_mendeley": {
+   "top1": 0.9669,
+   "top3": 0.989,
+   "n_uji": 272,
+   "n_teks_baru": 90,
+   "top1_teks_baru": 0.9333
+  },
+  "random_state": 42,
+  "catatan": "Uji pada resep Mendeley terpisah; BUKAN pengganti uji kalimat siswa nyata."
+ },
+ "intent": {
+  "acc_uji_emas": 1.0,
+  "macro_f1_uji_emas": 1.0,
+  "n_uji_emas": 29,
+  "acc_uji_variasi": 0.9833,
+  "macro_f1_uji_variasi": 0.9833,
+  "n_uji_variasi": 60,
+  "acc_validasi_sintetis": 0.9837,
+  "data_latih": 814,
+  "random_state": 42,
+  "catatan": "Kalimat uji dan latih tambahan ditulis manual, bukan dari pengguna; tambah kalimat nyata sampai >=150."
+ }
+}
