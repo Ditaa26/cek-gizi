@@ -57,11 +57,3 @@ Ollama divalidasi: balasan yang memuat angka di luar hasil hitung ditolak.
 - Intent pada 29 kalimat uji emas lama: 100%. Set itu terlalu kecil; kumpulkan 150+ kalimat siswa nyata dan simpan di
   `data/manual/intent_nyata.csv` (kolom `teks,intent`) lalu latih ulang.
 
-## Yang HARUS Anda lakukan sebelum dipakai nyata
-
-1. Cocokkan 57 baris di `data/reports/tkpi_tinjau.csv` ke buku TKPI 2020 dan isi `data/manual/koreksi_tkpi.csv`, lalu `run_all.py` ulang.
-2. Verifikasi `data/manual/satuan_porsi.csv` (semua berlabel estimasi) dan alias di `alias.csv`.
-3. Cocokkan angka `data/raw/akg.csv` dengan lampiran Permenkes No. 28 Tahun 2019.
-4. Pastikan basis nilai Kaggle sebelum `PAKAI_KAGGLE = True` di `pipeline/05_gabung.py` (default: tidak dipakai).
-5. Cek satuan vitamin A pada AKG (`VITA_DIV` di `app/gizi.py`: 6 untuk RE, 12 untuk RAE).
-6. Fine-tune IndoBERT (NER) belum dikerjakan; parser jumlah/satuan memakai aturan regex. Lihat panduan bagian 6.
